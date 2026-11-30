@@ -6,7 +6,7 @@ platform: "desktop"
 framework: "PySide6 / PyQt6 (Qt6 QSS & QPainter)"
 ---
 
-# 🎛️ DESIGN.md — ZZLUXORA v10 Industrial Design System
+# DESIGN.md | ZZLUXORA v10 Industrial Design System
 
 ## 1. Overview & Creative North Star: "The Obsidian Control Deck"
 ZZLUXORA v10 adopts the physical presence of professional touring consoles (**grandMA3 onPC**, **Avolites Titan**, **ChamSys MagicQ**) and precision aerospace instrumentation:
@@ -54,7 +54,7 @@ ZZLUXORA v10 adopts the physical presence of professional touring consoles (**gr
 ---
 
 ## 4. Anti-Slop Industrial Rules
-- Replace transport emojis (`⏮`, `▶`, `⏹`) with technical console markers (`[PREV]`, `[GO+]`, `[FADE BLACK]`).
-- Replace raw unicode hamburger (`☰`) with vector SVG icons (`ui/icons.py`).
-- Replace decorative em-dashes (`—`) with technical pipes (`|`).
+- Replace transport symbol glyphs (`<<`, `|>`, `[]`) with technical console markers (`[PREV]`, `[GO+]`, `[FADE BLACK]`).
+- Replace raw unicode hamburger glyph with vector SVG icons (`ui/icons.py`).
+- Replace decorative em-dashes (U+2014) with technical pipes (`|`).
 - High-contrast unpatched channel numbers (`#cbd5e1`).

@@ -28,7 +28,7 @@ from test_stage6_mixer import run_stage6_tests
 
 def main():
     print("\n" + "=" * 90)
-    print("🌟 MASTER SUITE PENGUJIAN PER TAB ZZLUXORA v10 (38 SKENARIO)")
+    print("MASTER SUITE PENGUJIAN PER TAB ZZLUXORA v10 (38 SKENARIO)")
     print("=" * 90 + "\n")
 
     stages = [
@@ -50,18 +50,18 @@ def main():
             all_ok = False
 
     print("\n" + "=" * 90)
-    print("📋 REKAPITULASI AKHIR PENGUJIAN 6 TAHAP (TAB ADDRESS s.d. TAB MIXER)")
+    print("REKAPITULASI AKHIR PENGUJIAN 6 TAHAP (TAB ADDRESS s.d. TAB MIXER)")
     print("=" * 90)
     for name, status in report:
-        mark = "✅" if "LULUS" in status else "❌"
+        mark = "[PASS]" if "LULUS" in status else "[FAIL]"
         print(f"  {mark} {name:<55} : {status}")
     print("=" * 90)
 
     if all_ok:
-        print("\n🎉 SEMUA 38 SKENARIO PENGUJIAN DARI TAB 1 SAMPAI TAB 6 LULUS 100% TANPA CACAT! 🎉\n")
+        print("\nSEMUA 38 SKENARIO PENGUJIAN DARI TAB 1 SAMPAI TAB 6 LULUS 100% TANPA CACAT!\n")
         return 0
     else:
-        print("\n❌ TERDAPAT SKENARIO YANG GAGAL. SILAKAN PERIKSA DETAIL DI ATAS.\n")
+        print("\n[FAIL] TERDAPAT SKENARIO YANG GAGAL. SILAKAN PERIKSA DETAIL DI ATAS.\n")
         return 1
 
 

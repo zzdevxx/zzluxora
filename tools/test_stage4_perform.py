@@ -27,12 +27,12 @@ def run_stage4_tests():
 
     def log_result(tc_id, name, status, detail):
         results.append((tc_id, name, status, detail))
-        mark = "✅ PASS" if status == "PASS" else "❌ FAIL"
+        mark = "PASS" if status == "PASS" else "FAIL"
         print(f"[{mark}] {tc_id}: {name}")
         print(f"       Detail: {detail}\n")
 
     print("=" * 80)
-    print("🚀 MEMULAI PENGUJIAN TAHAP 4: TAB PERFORM (8 SKENARIO)")
+    print("MEMULAI PENGUJIAN TAHAP 4: TAB PERFORM (8 SKENARIO)")
     print("=" * 80 + "\n")
 
     # --------------------------------------------------------------------------
@@ -219,7 +219,7 @@ def run_stage4_tests():
     passed = sum(1 for r in results if r[2] == "PASS")
     failed = total - passed
     print("=" * 80)
-    print(f"📊 REKAPITULASI PENGUJIAN TAHAP 4: {passed}/{total} SKENARIO LULUS ({passed/total*100:.1f}%)")
+    print(f"REKAPITULASI PENGUJIAN TAHAP 4: {passed}/{total} SKENARIO LULUS ({passed/total*100:.1f}%)")
     print("=" * 80)
 
     tab.close()

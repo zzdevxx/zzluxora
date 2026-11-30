@@ -24,12 +24,12 @@ def run_undo_redo_tests():
 
     def log(tc_id, name, status, detail):
         results.append((tc_id, name, status, detail))
-        mark = "✅ PASS" if status == "PASS" else "❌ FAIL"
+        mark = "PASS" if status == "PASS" else "FAIL"
         print(f"[{mark}] {tc_id}: {name}")
         print(f"       Detail: {detail}\n")
 
     print("\n" + "=" * 90)
-    print("🔁 PENGUJIAN SMART CONTEXT-AWARE UNDO / REDO ENGINE ZZLUXORA v10")
+    print("PENGUJIAN SMART CONTEXT-AWARE UNDO / REDO ENGINE ZZLUXORA v10")
     print("=" * 90 + "\n")
 
     # --------------------------------------------------------------------------
@@ -185,7 +185,7 @@ def run_undo_redo_tests():
     passed = sum(1 for r in results if r[2] == "PASS")
     failed = total - passed
     print("=" * 90)
-    print(f"📊 REKAPITULASI PENGUJIAN UNDO/REDO: {passed}/{total} SKENARIO LULUS ({passed/total*100:.1f}%)")
+    print(f"REKAPITULASI PENGUJIAN UNDO/REDO: {passed}/{total} SKENARIO LULUS ({passed/total*100:.1f}%)")
     print("=" * 90)
 
     win.close()

@@ -1,11 +1,11 @@
-# 🧩 COMPONENT_SPEC.md — ZZLUXORA v10 Component Specification
+# COMPONENT_SPEC.md | ZZLUXORA v10 Component Specification
 
 **Spesifikasi Detail Komponen Antarmuka & Logika Widget**  
-*Senior Software Architect Edition — Standar Desain Universal Qt6 (PySide6 / PyQt6)*
+*Senior Software Architect Edition | Standar Desain Universal Qt6 (PySide6 / PyQt6)*
 
 ---
 
-## 📌 1. Daftar Komponen & Pemetaan Berkas
+## 1. Daftar Komponen & Pemetaan Berkas
 
 | Nama Komponen | Berkas Implementasi | Tipe Qt Base | Peran & Tanggung Jawab |
 | :--- | :--- | :--- | :--- |
@@ -27,12 +27,12 @@
 
 ---
 
-## 🎛️ 2. Spesifikasi Detail Komponen Kunci
+## 2. Spesifikasi Detail Komponen Kunci
 
 ### 2.1. `TactileFader` (grandMA Console Fader)
 - **Base Class:** `QWidget` (Custom Painted via `QPainter` untuk performa 60 FPS tanpa beban stylesheet kompleks).
 - **Properti:**
-  * `channel_id: int` (0 = Grand Master, 1–256 = DMX channels).
+  * `channel_id: int` (0 = Grand Master, 1-512 = DMX channels).
   * `value: int` (Rentang: 0 s.d. 255).
   * `is_master: bool` (True jika Grand Master, menentukan warna rel LED).
   * `label: str` (Nama kanal / fixture).
@@ -57,7 +57,7 @@
 
 ---
 
-### 2.2. `AddressGrid` (DMX 1–256 Patch Sheet)
+### 2.2. `AddressGrid` (DMX 1-512 Patch Sheet)
 - **Base Class:** `QWidget` dengan scroll vertikal `QScrollArea`.
 - **Layout Geometri:**
   * 20 kolom horizontal per baris.

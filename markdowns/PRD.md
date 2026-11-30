@@ -6,7 +6,7 @@
 
 ---
 
-## 📌 1. Ringkasan Eksekutif (Executive Summary)
+## 1. Ringkasan Eksekutif (Executive Summary)
 
 **ZZLUXORA v10** adalah perangkat lunak konsol tata cahaya panggung (*stage lighting console*) berstandar industri yang mengintegrasikan pemrosesan sinyal audio digital (*Digital Signal Processing* / DSP) berbasis **Short-Time Fourier Transform (STFT)**, ekstraksi fitur akustik (*Music Information Retrieval* / MIR), dan **Model Afektif Russell 2D Plane (Valence-Arousal)** untuk mengotomatiskan perancangan pencahayaan panggung lagu rohani secara dinamis dan ekspresif.
 
@@ -14,7 +14,7 @@ Aplikasi mentransmisikan data pencahayaan menggunakan protokol standar internasi
 
 ---
 
-## 🎯 2. Konteks Pengguna & Lingkungan Operasional
+## 2. Konteks Pengguna & Lingkungan Operasional
 
 - **Pengguna Utama:** Operator tata cahaya panggung (*lighting engineer* / operator FOH) dan tim multimedia gereja di Gereja GIA Deliksari Semarang.
 - **Karakteristik Pengoperasian:**
@@ -22,18 +22,18 @@ Aplikasi mentransmisikan data pencahayaan menggunakan protokol standar internasi
   * Kebutuhan respon cepat dan keandalan tinggi (tidak boleh freeze/crash saat pertunjukan berlangsung).
   * Transisi instan antara lagu riang/sukacita (*praise*) dan lagu khidmat/penyembahan (*worship*).
 - **Perangkat Keras Target:**
-  * Laptop Pengembang: ASUS VivoBook X407MA (Linux Mint 64-bit, resolusi 1366×768).
-  * Laptop Panggung / Server: Acer Swift 3 (Windows 11 64-bit, resolusi 1920×1080).
+  * Laptop Utama (Pengembangan & Panggung): Acer Swift 3 (Windows 11 64-bit, resolusi 1920x1080, `.venv` Python 3.15.2).
+  * Baseline Kompatibilitas Layar Kecil & Lintas OS: 1366x768 (termasuk Linux Mint 64-bit).
   * Hardware Node: ESP32 DevKit V1 + Modul MAX485 + LCD 16x2 + Lampu PAR LED RGBW.
 
 ---
 
-## ⚙️ 3. Kebutuhan Fungsional (Functional Requirements)
+## 3. Kebutuhan Fungsional (Functional Requirements)
 
 ### 3.1. Peluncuran & Header Navigation
 - **FR-01 (Instant Cold Launch & Clean Blank State):**
   Aplikasi wajib terbuka secara instan tanpa splash screen (*zero splashscreen*), waktu pemuatan awal < 500 ms. Kondisi awal 100% kosong (tanpa demo otomatis yang membingungkan operator). File demo mandiri disediakan di `showfiles/demo_church_worship.zlx`.
-- **FR-02 (Desktop Header Standard — No In-Window Title Frame):**
+- **FR-02 (Desktop Header Standard | No In-Window Title Frame):**
   * OS Window Title Bar: Memuat logo resmi `ZZ` (Arial Black Italic, solid black #000000, pure white #ffffff, no glow) dan judul format bersih: `ZZLUXORA [NamaProject.zlx]`.
   * Baris 1: Pure Native `QMenuBar` (`File`, `Fixture`, `Editor`, `Preview`, `Setting`, `Help`, `About`) tanpa duplikasi logo/nama.
   * Baris 2: Program View Bar (Sisi kiri memuat 6 tab workspace, sisi kanan memuat badge status Art-Net, tombol Blackout, dan tombol Play/Stop toggle).
@@ -55,9 +55,13 @@ Aplikasi mentransmisikan data pencahayaan menggunakan protokol standar internasi
 - **FR-07 (Fixture Definition Editor Floating Window):**
   * Jendela pop-up berstandar QLC+ Fixture Definition Editor dengan menubar mandiri (*Open, Save, Save As*).
   * Format profil lampu: `.zfx` (JSON).
-  * Profil Fixture Sample Resmi 8-CH: `fixtures/generic_par_rgbw_8ch.zfx`.
-    Channel mapping: Ch 1 Dimmer, Ch 2 Red, Ch 3 Green, Ch 4 Blue, Ch 5 White, Ch 6 Strobe, Ch 7 Program, Ch 8 Speed.
-  * Format fixture native QLC+: `fixtures/ZZLUXORA-PAR-RGBW-8CH.qxf`.
+  * Lima profil fixture resmi di `fixtures/`:
+    - `fixtures/Alien-AL36.zfx` (8CH RGB: Dimmer, Red, Green, Blue, Empty, Program, Speed, Emptz)
+    - `fixtures/Illumsolid-YSP01.zfx` (8CH RGBW: Dimmer, Red, Green, Blue, White, Program, Empty, Emptz)
+    - `fixtures/Kumastb-STL47.zfx` (8CH RGBW: Dimmer, Red, Green, Blue, White, Strobe, Program, Speed)
+    - `fixtures/Wisdom-54X3.zfx` (8CH RGB: Dimmer, Strobe, Effect, Speed, Red, Green, Blue, Empty)
+    - `fixtures/zzdree-36X.zfx` (3CH pure RGB: Red, Green, Blue)
+  * Pasangan definisi fixture native QLC+ (`.qxf`) tersimpan di repositori pendamping `zz-fixture` (`Alien-AL36.qxf`, `Illumsolid-YSP01.qxf`, `Kumastb-STL47.qxf`, `Wisdom-54X3.qxf`, `zzdree-36X.qxf`).
 - **FR-08 (Detachable Multi-Screen Stage Visualizer):**
   * Jendela visualizer non-modal dapat dipindahkan ke monitor sekunder / FOH.
   * Menyediakan Visualizer 2D (Tampak Depan Panggung dengan pendaran PAR LED dinamis).
@@ -70,40 +74,40 @@ Aplikasi mentransmisikan data pencahayaan menggunakan protokol standar internasi
   * About: Informasi akademik lengkap (Nama, NIM: 5312422036, Prodi, Jurusan, Fakultas, UNNES, Dospem: Mario Norman Syah, S.Pd., M.Eng., Judul Skripsi).
 
 ### 3.3. Enam Tab Utama Program (Workspaces)
-- **FR-11 (Tab 1 — Address):**
+- **FR-11 (Tab 1 | Address):**
   * Grid matriks 512 kanal DMX (20 kolom horizontal per baris, scroll vertikal, sel 46×46px).
   * Kotak kosong: abu-abu gelap dengan nomor kanal di sudut kanan atas.
   * Kotak terisi: warna latar sesuai jenis fungsi kanal (Merah, Hijau, Biru, Putih, Amber Dimmer, Kuning Strobe), label fungsi teknis (`DIM`, `RED`, `GRN`, `BLU`, `WHT`, `STR`) di tengah kotak, nomor kanal tetap di kanan atas.
   * Tombol [CLEAR PATCH] dengan dialog konfirmasi keamanan.
   * Fitur Riwayat: Undo (`Ctrl+Z`) dan Redo (`Ctrl+Shift+Z` / `Ctrl+Y`).
-- **FR-12 (Tab 2 — Analyze - Core Engine Skripsi):**
+- **FR-12 (Tab 2 | Analyze - Core Engine Skripsi):**
   * Pemuat berkas audio lokal (`.mp3`, `.wav`, `.flac`, `.ogg`).
   * Input tautan YouTube dengan pengunduh dan pengonversi audio otomatis via pop-up dialog khusus (`YouTubeDialog`).
   * Tombol [ANALYZE] dan [REMOVE SONG] (dinonaktifkan jika belum ada audio yang dimuat).
   * Proses analisis asinkron non-blocking (`QThread`): area analisis diberi efek visual blur/dimmed tanpa mengunci antarmuka.
   * Menampilkan progress bar dan teks penjelasan saintifik tahapan DSP yang sedang berlangsung secara real-time.
-- **FR-13 (Tab 3 — Result):**
+- **FR-13 (Tab 3 | Result):**
   * Menampilkan daftar lagu hasil analisis dengan urutan terstruktur.
   * Menampilkan koordinat afektif Russell 2D ($V, A$), BPM, estimasi akord Chroma, kuadran mood (Praise vs Worship), dan palet warna HSV-RGBW.
   * Tombol [RE-ANALYZE] dan tombol [EXPORT TO PERFORM].
-- **FR-14 (Tab 4 — Perform):**
+- **FR-14 (Tab 4 | Perform):**
   * Manajemen urutan playlist lagu pertunjukan live (tombol [MOVE UP], [MOVE DOWN], [DELETE]).
   * Pemetaan cue pencahayaan otomatis berbasis struktur lagu (Intro, Verse, Chorus, Bridge, Outro).
   * Pengaturan durasi transisi (*fade time*) dan kecepatan *chase*.
   * Tombol [GENERATE EXECUTORS] mengonversi playlist menjadi tombol eksekutor otomatis di Tab Page.
-- **FR-15 (Tab 5 — Page):**
+- **FR-15 (Tab 5 | Page):**
   * Halaman tombol eksekutor virtual interaktif (ala grandMA2/grandMA3 & Virtual Console QLC+).
   * Dimulai bersih 100% kosong (tanpa demo otomatis). Tombol digenerate via Perform Tab atau load demo project.
   * Tombol trigger instan untuk suasana Praise, Worship, Verse, Chorus, dan Flash Strobe.
-- **FR-16 (Tab 6 — Mixer):**
+- **FR-16 (Tab 6 | Mixer):**
   * Meja fader virtual 513 fader fisik: 1 Grand Master Dimmer (paling kiri) + 512 Kanal DMX (1 s.d. 512).
   * Desain fader bergaya grandMA: *tactile ribbed cap* (lebar 30px, tinggi 18px, compact 190px fader height untuk kenyamanan 768p dan 1080p), *illuminated groove rail* (LED menyala di belakang cap), dan skala garis kalibrasi analog.
-  * Nilai fader 0–255 dengan slider vertikal dan scrollbar horizontal halus.
+  * Nilai fader 0-255 dengan slider vertikal dan scrollbar horizontal halus.
   * Tombol: [RESET DMX], [FULL MASTER], [REFRESH].
 
 ---
 
-## 🚀 4. Kebutuhan Non-Fungsional (Non-Functional Requirements)
+## 4. Kebutuhan Non-Fungsional (Non-Functional Requirements)
 
 1. **Latensi & Kecepatan:**
    * Latensi pemrosesan audio-ke-DMX < 25 milidetik.

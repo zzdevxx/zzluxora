@@ -36,8 +36,8 @@ Dokumen ini untuk agent yang melanjutkan pekerjaan ZZLUXORA. Baca ini dulu sebel
 | | |
 |---|---|
 | Software `zzdevxx/zzluxora` (ex `zzluxora-v10`) | GitHub Release `v10.1` (`10.1.0`) terbit; installer dan manifest cocok dengan aset rilis |
-| Naskah `zzdevxx/zzluxora-thesis` | HEAD **`a7d2646`**, bersih, sinkron (kerangka Bab 4-5 siap isi data FASE 6; placeholder `[BELUM*]` menunggu uji lapangan dan keputusan pembimbing) |
-| Hardware `zzdevxx/esp32-artnet-dmx` | HEAD **`5a77848`**, bersih, sinkron (firmware v5.2.0 Hardened Production Master, pacing absolut 43.07 FPS nominal & packet counter) |
+| Naskah `zzdevxx/zzluxora-thesis` | HEAD **`6db8170`**, bersih, sinkron (kerangka Bab 4-5 siap isi data FASE 6; placeholder `[BELUM*]` menunggu uji lapangan dan keputusan pembimbing) |
+| Hardware `zzdevxx/esp32-artnet-dmx` | HEAD **`68e3e34`**, bersih, sinkron (firmware v5.2.0 Hardened Production Master, pacing absolut 43.07 FPS nominal & packet counter) |
 | Test suite | **206 test unik terkumpul** (175 unittest + 31 pytest; 205 lulus, 1 dilewati), exit 0 |
 | Skenario Tab | **38/38 skenario per tab LULUS 100%** (`python3 tools/run_all_tab_scenarios.py`) |
 | Skenario Ekstrem | **8/8 skenario lanjut & edge-case LULUS 100%** (`python3 tools/test_advanced_scenarios.py`) |
@@ -93,7 +93,7 @@ QT_QPA_PLATFORM=offscreen PYTHONPATH=$PWD/tools python3 tools/shoot_ui.py --outd
 - **Alamat DMX rusak saat simpan** (rumus modulo-8): fixture di DMX 18 tertulis 17, 9 dari 15 posisi. Kini 0 dari 15.
 - **Visualizer 3D:** lantai panggung, beam cone, dan floor pool **tidak terlihat sama sekali** pada pitch bawaan tepat 0 radian (poligon berluas nol). Kini pitch 15 derajat.
 - **Tombol FLASH:** melepas tombol memadamkan panggung dan mengunci kanal warna.
-- **BLACKOUT:** sempat mengirim frame basi ke rig; tidak memadamkan 256 fader kanal.
+- **BLACKOUT:** sempat mengirim frame basi ke rig; tidak memadamkan 512 fader kanal.
 - **Fixture Editor:** menghapus label saat jumlah kanal diubah; save kehilangan `id`/`model`/`type`; widget bocor 24→264; tidak melacak perubahan belum disimpan.
 - **Pintasan konsol mati saat jendela popup terbuka.**
 - **Impor YouTube** rusak 3 lapis + sukses palsu via audio sintetis.
@@ -137,7 +137,7 @@ Komit `d06469f` (dua defect terakhir, keduanya menyentuh kebenaran hasil):
    alih-alih 639, dan cue putih murni menjadi `(0,0,0)` alias padam total. W kini
    dilipat kembali ke R/G/B bila tak ada kanal yang dapat menerimanya.
 
-### ⚠️ KEPUTUSAN PEMBIMBING YANG MASIH DIBUTUHKAN (Keputusan 9)
+### KEPUTUSAN PEMBIMBING YANG MASIH DIBUTUHKAN (Keputusan 9)
 
 Perbaikan #6 **tidak cukup** untuk menepati klaim naskah. Setelah diukur, akar
 masalahnya ternyata **normalisasi relatif per-lagu**, bukan bobot suku mode:
@@ -167,7 +167,7 @@ menunggu pemilihan lagu final; nilainya akan ikut mesin Pearson saat diisi.
 
 ---
 
-## 2c. ⚠️ JEBAKAN SUITE TEST: BACA INI SEBELUM MENULIS TEST
+## 2c. JEBAKAN SUITE TEST: BACA INI SEBELUM MENULIS TEST
 
 **Tujuh belas test pernah "lulus" tanpa pernah dijalankan.** Penyebabnya cara
 menambahkannya: `cat >> tests/berkas_test.py` menaruh test di **akhir berkas**,
@@ -270,7 +270,7 @@ membantah.
 nama factory `create_alien_al36`/`create_kumastb_stl47` diselaraskan ke standar
 §2 (`Alien-AL36`, `Kumastb-STL47` + id tanpa `_8ch`).
 
-### ⚠️ JANGAN audit ulang (REFUTED lewat pengukuran)
+### JANGAN audit ulang (REFUTED lewat pengukuran)
 
 - **Label drawer Visualizer (`FIXTURE POSITION` dll) TIDAK menggambar kotak
   gelap.** Dugaan dari jebakan QLabel/`background` global terbukti salah: sampel
@@ -318,7 +318,7 @@ Dua butir dari feedback 16 Okt **belum** tuntas:
   `../zzluxora-thesis/markdowns/script_konsultasi_pembimbing.md`. Dua di antaranya baru
   dan menyentuh metodologi: **Keputusan 9** (normalisasi relatif vs absolut) dan
   **Keputusan 10** (reliabilitas instrumen).
-- 🔥 **Keputusan belum diambil:** 10 WAV di `data/audio/` **sintetis** (dibuat `tools/generate_benchmark_audio.py`, seragam 12,00 detik) tetapi dinamai band nyata. Bab 4 §4.1.2 mewajibkan lagu asli untuk penilaian persepsi.
+- **Keputusan belum diambil:** 10 WAV di `data/audio/` **sintetis** (dibuat `tools/generate_benchmark_audio.py`, seragam 12,00 detik) tetapi dinamai band nyata. Bab 4 §4.1.2 mewajibkan lagu asli untuk penilaian persepsi.
   **Alat unduhnya sudah siap:** `python3 tools/fetch_test_audio.py --self-test --outdir data/audio`
   untuk memeriksa status bahan; `--manifest` untuk mengunduh lagu nyata dengan
   sidecar provenance. Belum dipakai karena daftar lagu belum ditetapkan owner.

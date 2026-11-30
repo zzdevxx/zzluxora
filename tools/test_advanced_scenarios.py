@@ -39,12 +39,12 @@ def run_advanced_scenarios():
 
     def log(sc_id, name, status, detail):
         results.append((sc_id, name, status, detail))
-        mark = "✅ PASS" if status == "PASS" else "❌ FAIL"
+        mark = "PASS" if status == "PASS" else "FAIL"
         print(f"[{mark}] {sc_id}: {name}")
         print(f"       Detail: {detail}\n")
 
     print("\n" + "=" * 90)
-    print("🔥 SUITE PENGUJIAN SKENARIO EKSTREM & LANJUTAN ZZLUXORA v10")
+    print("SUITE PENGUJIAN SKENARIO EKSTREM & LANJUTAN ZZLUXORA v10")
     print("=" * 90 + "\n")
 
     # --------------------------------------------------------------------------
@@ -284,7 +284,7 @@ def run_advanced_scenarios():
     passed = sum(1 for r in results if r[2] == "PASS")
     failed = total - passed
     print("=" * 90)
-    print(f"📊 HASIL SUITE SKENARIO EKSTREM: {passed}/{total} LULUS ({passed/total*100:.1f}%)")
+    print(f"HASIL SUITE SKENARIO EKSTREM: {passed}/{total} LULUS ({passed/total*100:.1f}%)")
     print("=" * 90)
 
     win.close()

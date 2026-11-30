@@ -1,11 +1,11 @@
-# 🏗️ ARCHITECTURE.md — ZZLUXORA v10 Software Architecture
+# ARCHITECTURE.md | ZZLUXORA v10 Software Architecture
 
 **Spesifikasi Arsitektur Sistem, Desain Modul, & Alur Data**  
 *Framework: Python 3.10+ / Universal Qt6 (`ui/qt_compat.py`) | Pola: Clean Modular Architecture*
 
 ---
 
-## 📌 1. Ikhtisar Arsitektur (High-Level Overview)
+## 1. Ikhtisar Arsitektur (High-Level Overview)
 
 Perangkat lunak **ZZLUXORA v10** dirancang dengan prinsip **Pemisahan Kepentingan Secara Tegas (Strict Separation of Concerns)**:
 1. **Core Engine (`core/`):** Pure Python / NumPy tanpa ketergantungan GUI (Zero-GUI Dependency). Bertanggung jawab atas kalkulasi matematis sinyal audio, pemodelan afektif Russell, dekomposisi warna fisik RGBW, konstruksi biner paket ArtDmx, dan I/O berkas.
@@ -92,11 +92,11 @@ Perangkat lunak **ZZLUXORA v10** dirancang dengan prinsip **Pemisahan Kepentinga
 
 ---
 
-## 🧩 2. Rincian Modul & Sub-Sistem
+## 2. Rincian Modul & Sub-Sistem
 
 ### 2.1. Lapisan Inti Audio & Pencahayaan (`core/`)
 - `fft_engine.py`:
-  * Implementasi Cooley-Tukey Radix-2 DIT FFT dan STFT jendela geser.
+  * Implementasi STFT jendela geser dengan komputasi Real-to-Complex FFT melalui NumPy (`np.fft.rfft`), menghasilkan $(N/2 + 1)$ bin frekuensi positif non-redundan per frame.
   * Parameter: $N=2048$, $H=512$, $f_s=22.050\text{ Hz}$.
   * Menghasilkan laju analisis STFT $43.07\text{ FPS}$ ($\approx 23.22\text{ ms}$ per hop). Laju ini **independen** dari laju keluaran DMX: firmware menargetkan periode $23220\ \mu s$ (43.07 fps nominal) dan batas fisik kabel sekitar 44.1 Hz, tetapi tidak ada mekanisme yang menyinkronkan keduanya, dan laju wire belum diukur.
   * Menerapkan Hann Window $w[n] = \sin^2\left(\frac{\pi n}{N-1}\right)$ untuk menekan *spectral leakage* hingga $-31.5\text{ dB}$.
@@ -161,7 +161,7 @@ Perangkat lunak **ZZLUXORA v10** dirancang dengan prinsip **Pemisahan Kepentinga
 
 ---
 
-## 🧵 3. Manajemen Thread & Eksekusi Asinkron
+## 3. Manajemen Thread & Eksekusi Asinkron
 
 Untuk menjaga kestabilan antarmuka di lingkungan panggung (*zero-freeze guarantee*):
 1. **GUI Thread (Main Event Loop):**
@@ -177,38 +177,57 @@ Untuk menjaga kestabilan antarmuka di lingkungan panggung (*zero-freeze guarante
 
 ---
 
-## 💾 4. Skema Berkas Data
+## 4. Skema Berkas Data
 
-### 4.1. Berkas Proyek (`.zlx` — ZZLUXORA Project File)
+### 4.1. Berkas Proyek (`.zlx` | ZZLUXORA Project File)
 Format JSON terstruktur memuat:
 ```json
 {
+  "app": "ZZLUXORA",
   "version": "10.1.0",
   "project_name": "Worship_Sunday_Live",
-  "created_at": "2026-09-27T10:00:00Z",
-  "patch_table": [
-    {"channel": 1, "fixture_id": "par_01", "type": "Red", "label": "PAR 1 Red", "value": 0},
-    {"channel": 2, "fixture_id": "par_01", "type": "Green", "label": "PAR 1 Green", "value": 0}
+  "target_ip": "127.0.0.1",
+  "port": 6454,
+  "universe": 0,
+  "master_dimmer": 255,
+  "patches": [
+    {
+      "start_channel": 1,
+      "model": "Kumastb-STL47 #1",
+      "channels": [
+        {"index": 1, "type": "dimmer", "label": "Dimmer"},
+        {"index": 2, "type": "red", "label": "Red"}
+      ]
+    }
   ],
   "songs": [
     {
       "title": "Kebaikan Tuhan",
-      "audio_path": "data/audio/kebaikan_tuhan.mp3",
+      "duration_sec": 240.0,
       "bpm": 72.0,
       "valence": 0.65,
       "arousal": -0.42,
-      "mood_quadrant": "Q3 Worship",
-      "color_palette": {"R": 180, "G": 90, "B": 240, "W": 45}
+      "quadrant": "Q3 Worship",
+      "palette": {"R": 180, "G": 90, "B": 240, "W": 45}
     }
   ],
-  "mixer_state": {
-    "grand_master": 255,
-    "channels": [255, 0, 128, ...]
+  "cues": [
+    {
+      "label": "PRAISE\nAll Bright",
+      "type": "scene",
+      "color": {"R": 255, "G": 200, "B": 80, "W": 0},
+      "dimmer": 255,
+      "fade_time": 1.5
+    }
+  ],
+  "faders": {
+    "0": 255,
+    "1": 128
   }
 }
 ```
 
-### 4.2. Berkas Profil Lampu (`.zfx` — ZZLUXORA Fixture Profile)
+### 4.2. Berkas Profil Lampu (`.zfx` | ZZLUXORA Fixture Profile)
 ```json
 {
   "manufacturer": "Generic",

@@ -1,11 +1,11 @@
-# 💾 STATE_MANAGEMENT.md — ZZLUXORA v10 State & Command Architecture
+# STATE_MANAGEMENT.md | ZZLUXORA v10 State & Command Architecture
 
 **Spesifikasi Manajemen State Global, Command Pattern (Undo/Redo), & Serialisasi Data**  
-*Senior Software Architect Edition — Standar Mutu Produksi & Thread Safety*
+*Senior Software Architect Edition | Standar Mutu Produksi & Thread Safety*
 
 ---
 
-## 📌 1. Prinsip Manajemen State
+## 1. Prinsip Manajemen State
 
 Aplikasi **ZZLUXORA v10** mengadopsi prinsip **Single Source of Truth (SSOT)** dalam memori:
 1. **Central Project State (`ProjectState`):** Struktur data tunggal di `core/models.py` yang menampung seluruh konfigurasi pertunjukan aktif (patch DMX, audio songlist, hasil analisis MIR, urutan cue panggung, dan status fader mixer).
@@ -14,7 +14,7 @@ Aplikasi **ZZLUXORA v10** mengadopsi prinsip **Single Source of Truth (SSOT)** d
 
 ---
 
-## 🏛️ 2. Arsitektur Command Pattern (Global Undo/Redo)
+## 2. Arsitektur Command Pattern (Global Undo/Redo)
 
 ```text
                ┌────────────────────────────────────────────────────────┐
@@ -59,7 +59,7 @@ Aplikasi **ZZLUXORA v10** mengadopsi prinsip **Single Source of Truth (SSOT)** d
 
 ---
 
-## ⚡ 3. Buffer Kanal DMX & State Machine Transmisi Art-Net
+## 3. Buffer Kanal DMX & State Machine Transmisi Art-Net
 
 ### 3.1. Thread-Safe DMX Channel Buffer
 - Buffer DMX adalah array byte berukuran 512 elemen (`bytearray(512)`), di mana indeks 0 merepresentasikan DMX Channel 1, dan indeks 511 merepresentasikan DMX Channel 512.
@@ -95,7 +95,7 @@ Aplikasi **ZZLUXORA v10** mengadopsi prinsip **Single Source of Truth (SSOT)** d
 
 ---
 
-## 📁 4. Serialisasi & Deserialisasi Berkas Data
+## 4. Serialisasi & Deserialisasi Berkas Data
 
 ### 4.1. Berkas Proyek (`.zlx`)
 - Format berkas `.zlx` adalah JSON yang terstruktur murni Python untuk efisiensi penyimpanan dan kecepatan I/O.
@@ -107,11 +107,12 @@ Aplikasi **ZZLUXORA v10** mengadopsi prinsip **Single Source of Truth (SSOT)** d
     "version": "10.1.0",
     "project_name": "Sunday_Worship_Session",
     "target_ip": "127.0.0.1",
-    "target_port": 6454,
+    "port": 6454,
     "universe": 0,
     "master_dimmer": 255,
     "patches": [ ... ],
     "songs": [ ... ],
+    "cues": [ ... ],
     "faders": { ... }
   }
   ```
