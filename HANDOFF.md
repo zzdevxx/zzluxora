@@ -73,7 +73,7 @@ QT_QPA_PLATFORM=offscreen PYTHONPATH=$PWD/tools python3 -m pytest tests/ --colle
 node scripts/check-anti-slop.js --summary
 
 # memori
-python3 ~/ANDREAS/agent-memory/tools/memlog.py search "kata kunci"
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py search "kata kunci"
 
 # TANGKAP LAYAR UI untuk penilaian visual (tanpa perlu layar sungguhan)
 QT_QPA_PLATFORM=offscreen PYTHONPATH=$PWD/tools python3 tools/shoot_ui.py --outdir /tmp/zz_shots
@@ -150,9 +150,9 @@ masalahnya ternyata **normalisasi relatif per-lagu**, bukan bobot suku mode:
 - **Menaikkan bobot mode tidak menolong:** pada bobot 0,80 pun (diuji) tiga lagu
   minor tetap `V > 0`, sebab suku mode hanya mampu ±0,61.
 
-Naskah sudah diberi catatan kejujuran di `script_math_model.md` Bagian [2] dan
+Naskah sudah diberi catatan kejujuran di `../zzluxora-thesis/markdowns/script_math_model.md` Bagian [2] dan
 [3.2], serta Bab 2, dan Keputusan 9 (beserta Keputusan 10) sudah ditambahkan ke
-`script/markdowns/script_konsultasi_pembimbing.md`. **Yang belum diputuskan:**
+`../zzluxora-thesis/markdowns/script_konsultasi_pembimbing.md`. **Yang belum diputuskan:**
 apakah normalisasi tetap relatif per-lagu (aman, naskah dibatasi pada perubahan
 relatif) atau diubah ke skala absolut (klaim antar-lagu benar-benar berlaku, tetapi
 **seluruh angka warna Bab 4 harus diregenerasi**). Ini keputusan metodologi Pak
@@ -289,7 +289,7 @@ tidak ada. **Ukur dulu, jangan menebak** (§4).
 
 ## 3. Yang BELUM Dikerjakan
 
-### UI: sisa dari feedback v4 §11-14 (`script/notes/feedback_v4.md`)
+### UI: sisa dari feedback v4 §11-14 (`../zzluxora-thesis/notes/feedback_v4.md`)
 
 Dua butir dari feedback 16 Okt **belum** tuntas:
 - **Drag dari panel fixture ke grid belum diuji dengan mouse sungguhan.**
@@ -306,23 +306,23 @@ Dua butir dari feedback 16 Okt **belum** tuntas:
 ### Butuh hardware (FASE 6)
 - Uji lapangan ESP32 + 4 unit PAR LED Alien AL36 di GIA Deliksari (DMX 1/17/33/49).
 - Ukur laju DMX fisik. Firmware sudah diperbaiki ke penjadwalan absolut `esp_timer` (`DMX_PERIOD_US=23220`), tetapi **belum ada pengukuran nyata**: sebelumnya `vTaskDelay(22)` relatif menghasilkan ~22 fps, bukan 44.
-- Ukur latensi end-to-end dan packet loss. Rencana: `script/markdowns/script_fase6_execution.md`.
+- Ukur latensi end-to-end dan packet loss. Rencana: `../zzluxora-thesis/markdowns/script_fase6_execution.md`.
 - Build installer Windows 11 di Acer Swift 3 (PyInstaller + Inno Setup).
 - **Firmware `artnet_dmx_final.ino` belum pernah dikompilasi.** Toolchain Arduino
   tidak ada di laptop ini. Patch penghitung paket (§2b) ditulis tanpa build
   pertama; lakukan build di laptop utama sebelum hari-H.
 
-### Naskah skripsi (repo `script`)
+### Naskah skripsi (repo `zzluxora-thesis`)
 - Bab 4 dan 5 masih kerangka: **81 penanda `[BELUM*]` di Bab 4**.
 - **10 `[PERLU PERSETUJUAN DOSEN PEMBIMBING]`** (Keputusan 1-10) di
-  `script/markdowns/script_konsultasi_pembimbing.md`. Dua di antaranya baru
+  `../zzluxora-thesis/markdowns/script_konsultasi_pembimbing.md`. Dua di antaranya baru
   dan menyentuh metodologi: **Keputusan 9** (normalisasi relatif vs absolut) dan
   **Keputusan 10** (reliabilitas instrumen).
 - 🔥 **Keputusan belum diambil:** 10 WAV di `data/audio/` **sintetis** (dibuat `tools/generate_benchmark_audio.py`, seragam 12,00 detik) tetapi dinamai band nyata. Bab 4 §4.1.2 mewajibkan lagu asli untuk penilaian persepsi.
   **Alat unduhnya sudah siap:** `python3 tools/fetch_test_audio.py --self-test --outdir data/audio`
   untuk memeriksa status bahan; `--manifest` untuk mengunduh lagu nyata dengan
   sidecar provenance. Belum dipakai karena daftar lagu belum ditetapkan owner.
-- Olah data lapangan: `script/tools/analyze_field_data.py` (CSV 41 kolom → tabel
+- Olah data lapangan: `../zzluxora-thesis/tools/analyze_field_data.py` (CSV 41 kolom → tabel
   Bab 4). **Perhatikan:** alat ini ada di repo **zzluxora-thesis**, bukan `zzluxora`.
 - Bridge korelasi fitur audio: `zzluxora/tools/export_correlation.py`.
 - Verifikasi ekosistem 4 repo & manifest unduhan: `zzluxora/tools/verify_ecosystem.py`.
@@ -387,22 +387,20 @@ terbunuh bila available RAM < 1 GB.
 ## 5. Memori
 
 ### Lokasi catatan
-- **Memori Claude** (dimuat otomatis): `~/.claude/projects/-home-zzdree-ANDREAS/memory/` (indeks di `MEMORY.md`). Tidak di git.
-- **Memlog** (SQLite, **pengganti hindsight**): `~/ANDREAS/agent-memory/memlog.db`, **satu basis data untuk semua project**, dipisah kolom `bank`. Sumber kebenaran ada di `~/ANDREAS/agent-memory/notes/*.md` (di git); DB hanyalah cache yang bisa dihapus dan dibangun ulang.
+- **Memori Claude** (dimuat otomatis): `%USERPROFILE%\.claude\projects\D--ANDREAS\memory\` (indeks di `MEMORY.md`). Tidak di git.
+- **Memlog** (SQLite, **pengganti hindsight**): `D:\ANDREAS\PERSONAL\agent-memory\memlog.db`, **satu basis data untuk semua project**, dipisah kolom `bank`. Sumber kebenaran ada di `D:\ANDREAS\PERSONAL\agent-memory\notes\*.md` (di git); DB hanyalah cache yang bisa dihapus dan dibangun ulang.
 
 **Sejak 18 Okt 2026 (memlog v2), auto-memory disalin ke memlog secara otomatis.** `hooks/memlog_sync_hook.py` berjalan di Stop dan PreCompact, mengimpor berkas yang berubah dari auto-memory, lalu mencerminkan DB ke `notes/`. Tidak perlu tindakan manual; `import_auto_memory.py` hanya untuk impor paksa seluruh folder.
 
-```bash
-# Dalam sesi ini workspace ada di Windows: ganti semua ~/ANDREAS/... di bawah
-# dengan D:\ANDREAS\... dan python3 dengan python. Path ~/ANDREAS/... tetap
-# berlaku di laptop ASUS (Linux Mint) sampai cutover dikonfirmasi.
-# boleh dipanggil dari folder mana pun
-python3 ~/ANDREAS/agent-memory/tools/memlog.py search "kata kunci"            # lintas semua project
-python3 ~/ANDREAS/agent-memory/tools/memlog.py search "kata kunci" --bank zzluxora
-python3 ~/ANDREAS/agent-memory/tools/memlog.py add --bank zzluxora --title "..." --tag ... --body "..."
-python3 ~/ANDREAS/agent-memory/tools/memlog.py list --limit 20
+```powershell
+# boleh dipanggil dari folder mana pun di Windows 11 (Acer Swift 3)
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py search "kata kunci"            # lintas semua project
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py search "kata kunci" --bank zzluxora
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py add --bank zzluxora --title "..." --tag ... --body "..."
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py list --limit 20
 
-# pemakaian terisolasi (uji): MEMLOG_DB=/tmp/coba.db python3 .../memlog.py list
+# pemakaian terisolasi (uji):
+$env:MEMLOG_DB="$env:TEMP\coba.db"; python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py list
 ```
 
 ### Kenapa bukan hindsight lagi
@@ -411,14 +409,14 @@ python3 ~/ANDREAS/agent-memory/tools/memlog.py list --limit 20
 Tidak bisa diringankan: 9router punya 40 model tetapi **0 embedding**, dan reranker tidak punya opsi mati.
 
 ### Hindsight sudah DIHAPUS (17 Okt 2026)
-`~/ANDREAS/hindsight/` (1,1 GB), `~/ANDREAS/.venv-hindsight/` (6,4 GB), dan dua
+Direktori arsip ASUS `hindsight/` (1,1 GB), `.venv-hindsight/` (6,4 GB), dan dua
 skrip yang hanya berguna selagi hindsight hidup (`hindsight_to_memlog.py`,
 `create_backup.py`) sudah dihapus. Total sekitar **7,5 GB** dibebaskan.
 
-Data tidak hilang, tersimpan tiga lapis: `~/ANDREAS/agent-memory/memlog.db` (143 entri
-hidup), `~/ANDREAS/memory-backup/<bank>-bank.zip` (arsip transfer resmi
+Data tidak hilang, tersimpan tiga lapis: `D:\ANDREAS\PERSONAL\agent-memory\memlog.db` (143 entri
+hidup), `D:\ANDREAS\PERSONAL\agent-memory\backup\<bank>-bank.zip` (arsip transfer resmi
 hindsight, 3 bank, ~268 item), dan
-`~/ANDREAS/memory-backup/memlog-before-shared-20261017.db`. Jangan menulis
+`D:\ANDREAS\PERSONAL\agent-memory\backup\memlog-before-shared-20261017.db`. Jangan menulis
 prosedur "perbarui arsip hindsight" lagi: tidak ada instance untuk diperbarui.
 
 ### Pelajaran dari sesi lalu
@@ -442,7 +440,7 @@ Skrip probe pernah memunculkan popup `QMessageBox` berulang di layar owner yang 
 | `core/song_library.py` | satu daftar lagu bersama Analyze/Result/Perform |
 | `tests/test_suite_hygiene.py` | penjaga agar test tidak lolos tanpa dijalankan |
 | `scripts/check-anti-slop.js` | pemindai mutu |
-| `~/ANDREAS/agent-memory/tools/memlog.py` | memori agen (di luar repo, lintas project) |
+| `D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py` | memori agen (di luar repo, lintas project) |
 | `../zzluxora-thesis/notes/feedback_v4.md` | **lembar acuan tunggal.** Bagian 1-10 (6 Okt) + bagian 11-14 (17 Okt) |
 | `../zzluxora-thesis/markdowns/script_plans.md` | status naskah skripsi |
 | `../zzluxora-thesis/markdowns/script_konsultasi_pembimbing.md` | agenda konsultasi dospem |
@@ -464,7 +462,7 @@ Skrip probe pernah memunculkan popup `QMessageBox` berulang di layar owner yang 
    QT_QPA_PLATFORM=offscreen PYTHONPATH=$PWD/tools python3 tools/shoot_ui.py --outdir /tmp/zz_shots
    ```
    lalu baca PNG di `/tmp/zz_shots/`.
-4. Cari konteks relevan: `python3 ~/ANDREAS/agent-memory/tools/memlog.py search "<topik>"`.
+4. Cari konteks relevan: `python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py search "<topik>"`.
 5. **Tanya owner mau lanjut ke mana.** Pilihan yang tersedia:
    **(a)** uji drag fixture dengan mouse sungguhan (sisa v5, §3),
    **(b)** kerjakan naskah Bab 4/5 dan keputusan audio,

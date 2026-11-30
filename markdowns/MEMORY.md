@@ -29,7 +29,7 @@ Konsekuensi yang diterima: pencarian leksikal lemah pada parafrase jauh. Untuk c
 
 Tiga hal berubah setelah riset 24 proyek memory agent (Engram, Tigerless,
 CC Agent Brain, Anamnesis, OKF, Claude-Mem, MemPalace, dan lainnya). Kesimpulan
-riset: **perbaiki arsitektur yang ada, jangan ganti** — markdown sebagai sumber
+riset: **perbaiki arsitektur yang ada, jangan ganti**: markdown sebagai sumber
 kebenaran + SQLite FTS5 sebagai cache adalah pola yang justru dikonvergensikan
 kandidat terbaik.
 
@@ -85,29 +85,27 @@ yang dikenal terbukti menjatuhkan MRR dari 0,41 ke 0,33.
 
 ## Perintah harian
 
-Satu basis data dipakai **semua project** di mesin ini (`zzluxora_v10`, `script`,
-`gia-deliksari-web`, dan seterusnya), dipisah oleh kolom `bank`. Skripnya boleh
+Satu basis data dipakai **semua project** di mesin ini (`zzluxora`, `zzluxora-thesis`, `gia-deliksari-web`, dan bank historis `zzluxora_v10`/`script`), dipisah oleh kolom `bank`. Skripnya boleh
 dipanggil dari folder mana pun dengan path absolut.
 
-```bash
+```powershell
 # simpan catatan
-python3 ~/ANDREAS/agent-memory/tools/memlog.py add --bank zzluxora --title "Judul singkat" \
-    --tag desain --body "Isi catatan yang ingin diingat."
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py add --bank zzluxora --title "Judul singkat" --tag desain --body "Isi catatan yang ingin diingat."
 
 # cari lintas SEMUA project (tanpa --bank)
-python3 ~/ANDREAS/agent-memory/tools/memlog.py search "jebakan"
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py search "jebakan"
 # batasi ke satu project
-python3 ~/ANDREAS/agent-memory/tools/memlog.py search '"blok penuh"' --bank zzluxora
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py search '"blok penuh"' --bank zzluxora
 
 # lihat, daftar, sunting, hapus
-python3 ~/ANDREAS/agent-memory/tools/memlog.py show 12
-python3 ~/ANDREAS/agent-memory/tools/memlog.py list --bank zzluxora --limit 20
-python3 ~/ANDREAS/agent-memory/tools/memlog.py edit 12 --body "Isi baru"
-python3 ~/ANDREAS/agent-memory/tools/memlog.py delete 12
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py show 12
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py list --bank zzluxora --limit 20
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py edit 12 --body "Isi baru"
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py delete 12
 
 # pindahkan isi basis data
-python3 ~/ANDREAS/agent-memory/tools/memlog.py export /tmp/memlog.json
-python3 ~/ANDREAS/agent-memory/tools/memlog.py import /tmp/memlog.json
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py export "$env:TEMP\memlog.json"
+python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py import "$env:TEMP\memlog.json"
 ```
 
 **Basis data:** `D:\ANDREAS\PERSONAL\agent-memory\memlog.db` (lokasi bersama). Dulu file ini
@@ -115,22 +113,22 @@ berada di `zzluxora-v10/memory/memlog.db` (sebelum rename ke `zzluxora`), sehing
 folder project lain dan satu pemanggil sempat membuat `memlog.db` kosong di
 tempat lain.
 
-**Skripnya di luar repo:** `~/ANDREAS/agent-memory/tools/memlog.py`, satu berkas, nol
+**Skripnya di luar repo:** `D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py`, satu berkas, nol
 dependensi. Dipisahkan dari repo supaya alat memori tidak ikut hilang atau
 tersalin saat repo berpindah laptop. `check-anti-slop.js` dan
 `contrast-check.py` tetap di repo karena khas per-repo.
 
 Untuk pemakaian terisolasi (uji, percobaan), set `MEMLOG_DB`:
 
-```bash
-MEMLOG_DB=/tmp/percobaan.db python3 ~/ANDREAS/agent-memory/tools/memlog.py list
+```powershell
+$env:MEMLOG_DB="$env:TEMP\percobaan.db"; python D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py list
 ```
 
 
 ## Hindsight sudah DIHAPUS (17 Okt 2026)
 
-`hindsight-api`, direktori `~/ANDREAS/hindsight/` (1,1 GB), dan venv
-`~/ANDREAS/.venv-hindsight/` (6,4 GB) sudah dihapus, bersama skrip
+`hindsight-api`, direktori arsip ASUS `hindsight/` (1,1 GB), dan venv
+`.venv-hindsight/` (6,4 GB) sudah dihapus, bersama skrip
 `hindsight_to_memlog.py` dan `create_backup.py` yang hanya berguna selagi
 hindsight hidup. Ruang yang dibebaskan sekitar **7,5 GB**.
 
@@ -138,9 +136,9 @@ Data tidak hilang. Tersimpan di tiga tempat:
 
 | Lokasi | Isi |
 |---|---|
-| `~/ANDREAS/agent-memory/memlog.db` | 143 entri hidup, 4 bank, pencarian penuh |
-| `~/ANDREAS/memory-backup/<bank>-bank.zip` | arsip transfer asli hindsight, 3 bank, ~268 item |
-| `~/ANDREAS/memory-backup/memlog-before-shared-20261017.db` | cadangan DB sebelum migrasi ke lokasi bersama |
+| `D:\ANDREAS\PERSONAL\agent-memory\memlog.db` | 143 entri hidup, 4 bank, pencarian penuh |
+| `D:\ANDREAS\PERSONAL\agent-memory\backup\<bank>-bank.zip` | arsip transfer asli hindsight, 3 bank, ~268 item |
+| `D:\ANDREAS\PERSONAL\agent-memory\backup\memlog-before-shared-20261017.db` | cadangan DB sebelum migrasi ke lokasi bersama |
 
 Arsip `<bank>-bank.zip` memakai format transfer resmi hindsight, jadi bila
 nantinya ingin menghidupkan hindsight lagi, arsipnya masih dapat diimpor ke
@@ -159,17 +157,17 @@ prosedur siap pakai di repo ini karena tidak direncanakan.
 
 | Berkas | Fungsi |
 |---|---|
-| `~/ANDREAS/agent-memory/tools/memlog.py` | alat memori: tambah, cari, lihat, sunting, hapus, ekspor, impor |
-| `~/ANDREAS/agent-memory/tools/memory_mirror.py` | cerminkan DB ke markdown, reindex, supersede |
-| `~/ANDREAS/agent-memory/tools/import_auto_memory.py` | impor manual seluruh auto-memory (hook melakukan ini otomatis) |
-| `~/ANDREAS/agent-memory/hooks/memlog_sync_hook.py` | impor inkremental auto-memory, dipanggil Stop + PreCompact |
-| `~/ANDREAS/agent-memory/hooks/memlog_start_hook.py` | cetak jumlah + 5 judul terbaru saat sesi mulai |
-| `~/ANDREAS/agent-memory/hooks/memlog_stop_hook.py` | cerminkan DB ke markdown di akhir sesi |
-| `~/ANDREAS/agent-memory/hooks/memlog_pull_hook.py` | tarik catatan dari mesin lain, hanya bila tree bersih |
-| `~/ANDREAS/agent-memory/notes/*.md` | sumber kebenaran, di git |
-| `~/ANDREAS/agent-memory/memlog.db` | cache pencarian, tidak di git, bisa dihapus |
-| `~/ANDREAS/agent-memory/backup/` | arsip sebelum migrasi (DB lama, zip hindsight) |
-| `~/ANDREAS/agent-memory/research/` | benchmark dan laporan yang melahirkan arsitektur ini |
+| `D:\ANDREAS\PERSONAL\agent-memory\tools\memlog.py` | alat memori: tambah, cari, lihat, sunting, hapus, ekspor, impor |
+| `D:\ANDREAS\PERSONAL\agent-memory\tools\memory_mirror.py` | cerminkan DB ke markdown, reindex, supersede |
+| `D:\ANDREAS\PERSONAL\agent-memory\tools\import_auto_memory.py` | impor manual seluruh auto-memory (hook melakukan ini otomatis) |
+| `D:\ANDREAS\PERSONAL\agent-memory\hooks\memlog_sync_hook.py` | impor inkremental auto-memory, dipanggil Stop + PreCompact |
+| `D:\ANDREAS\PERSONAL\agent-memory\hooks\memlog_start_hook.py` | cetak jumlah + 5 judul terbaru saat sesi mulai |
+| `D:\ANDREAS\PERSONAL\agent-memory\hooks\memlog_stop_hook.py` | cerminkan DB ke markdown di akhir sesi |
+| `D:\ANDREAS\PERSONAL\agent-memory\hooks\memlog_pull_hook.py` | tarik catatan dari mesin lain, hanya bila tree bersih |
+| `D:\ANDREAS\PERSONAL\agent-memory\notes\*.md` | sumber kebenaran, di git |
+| `D:\ANDREAS\PERSONAL\agent-memory\memlog.db` | cache pencarian, tidak di git, bisa dihapus |
+| `D:\ANDREAS\PERSONAL\agent-memory\backup\` | arsip sebelum migrasi (DB lama, zip hindsight) |
+| `D:\ANDREAS\PERSONAL\agent-memory\research\` | benchmark dan laporan yang melahirkan arsitektur ini |
 
 Status 18 Okt 2026: 188 catatan, 15 test lulus, 0 dependensi, ~16 MB RAM.
 Repo privat: GitLab (`origin`) dan Codeberg (`codeberg`).

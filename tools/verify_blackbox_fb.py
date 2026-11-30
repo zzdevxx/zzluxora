@@ -373,7 +373,7 @@ def run_all_fb_tests() -> List[Dict[str, str]]:
         "FB-22",
         "Blackout",
         "Tombol Blackout seketika memadamkan seluruh 512 kanal DMX dan fader mixer",
-        "Seluruh kanal buffer DMX 1-512 di-zero, 257 fader mixer dipadamkan, timer crossfade dihentikan",
+        "Seluruh kanal buffer DMX 1-512 di-zero, 513 fader mixer dipadamkan, timer crossfade dihentikan",
         "Pass",
         "ui/main_window.py::_on_blackout_clicked"
     )

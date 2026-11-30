@@ -10,9 +10,15 @@ cd "$DIR"
 export PYTHONUTF8=1
 export PYTHONUNBUFFERED=1
 
-# Check if python3 is available
-if ! command -v python3 &> /dev/null; then
-    echo "[ERROR] Python 3 tidak ditemukan di sistem!"
+# Prefer repository virtualenv Python when present, then fall back to system python3
+if [ -x ".venv/bin/python" ]; then
+    PYTHON_BIN=".venv/bin/python"
+elif [ -x ".venv/bin/python3" ]; then
+    PYTHON_BIN=".venv/bin/python3"
+elif command -v python3 &> /dev/null; then
+    PYTHON_BIN="python3"
+else
+    echo "[ERROR] Python 3 tidak ditemukan di .venv/bin/python maupun sistem!"
     exit 1
 fi
 
@@ -21,4 +27,4 @@ echo "ZZLUXORA v10.1 - Stage Lighting Console"
 echo "=================================================="
 echo "Memulai antarmuka konsol..."
 
-exec python3 main.py "$@"
+exec "$PYTHON_BIN" main.py "$@"

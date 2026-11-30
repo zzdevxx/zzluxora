@@ -1,24 +1,24 @@
-# 🧪 TEST_PLAN.md — ZZLUXORA v10 Verification & Quality Assurance Plan
+# TEST_PLAN.md - ZZLUXORA v10 Verification & Quality Assurance Plan
 
 **Rencana Pengujian Komprehensif, Verifikasi Software-in-the-Loop (SITL), & Uji Lapangan**  
-*Senior Software Architect Edition — Standar Disiplin TDD & Validasi Ilmiah*
+*Senior Software Architect Edition - Standar Disiplin TDD & Validasi Ilmiah*
 
 ---
 
-## 📌 1. Strategi & Disiplin Verifikasi
+## 1. Strategi & Disiplin Verifikasi
 
 Sesuai dengan pedoman **Test-Driven Development (TDD)** dan skill **Verification Before Completion**:
 1. **Zero False Positives:** Setiap fitur baru wajib dibuktikan dengan pengujian nyata yang dapat dieksekusi (*executable test*), bukan sekadar asumsi teoritis.
 2. **Pengujian Bertingkat (Multi-Tier Testing):**
-   * **Level 1 — Unit Testing (`tests/`):** Validasi komputasi matematika murni DSP, pemodelan afektif, dan enkapsulasi biner paket DMX.
-   * **Level 2 — SITL Loopback Testing (`tools/`):** Validasi komunikasi antar-aplikasi (ZZLUXORA v10 -> QLC+ v4/v5 via `127.0.0.1:6454`).
-   * **Level 3 — GUI & Responsiveness Testing:** Validasi tata letak dan skalabilitas visual pada resolusi 1366×768 (Linux Mint) dan 1920×1080 (Windows 11).
-   * **Level 4 — Hardware Field Testing:** Validasi fisik pada modul mikrokontroler ESP32 dan lampu PAR LED RGBW di Gereja GIA Deliksari.
-   * **Level 5 — Audit Adversarial & Regresi:** Setiap defect yang ditemukan audit direproduksi lebih dulu, diperbaiki, lalu dikunci dengan uji regresi. Uji memeriksa isi paket dan state nyata, bukan hanya tampilan, karena defect seperti frame basi pada BLACKOUT dan alamat DMX yang rusak saat simpan lolos dari pengujian yang hanya membaca state antarmuka.
+   * **Level 1 - Unit Testing (`tests/`):** Validasi komputasi matematika murni DSP, pemodelan afektif, dan enkapsulasi biner paket DMX.
+   * **Level 2 - SITL Loopback Testing (`tools/`):** Validasi komunikasi antar-aplikasi (ZZLUXORA v10 -> QLC+ v4/v5 via `127.0.0.1:6454`).
+   * **Level 3 - GUI & Responsiveness Testing:** Validasi tata letak dan skalabilitas visual pada resolusi 1366x768 (Linux Mint) dan 1920x1080 (Windows 11).
+   * **Level 4 - Hardware Field Testing:** Validasi fisik pada modul mikrokontroler ESP32 dan lampu PAR LED RGBW di Gereja GIA Deliksari.
+   * **Level 5 - Audit Adversarial & Regresi:** Setiap defect yang ditemukan audit direproduksi lebih dulu, diperbaiki, lalu dikunci dengan uji regresi. Uji memeriksa isi paket dan state nyata, bukan hanya tampilan, karena defect seperti frame basi pada BLACKOUT dan alamat DMX yang rusak saat simpan lolos dari pengujian yang hanya membaca state antarmuka.
 
 ---
 
-## 🔬 2. Matriks Pengujian Unit (Unit Test Suite — 129 Tests Passed)
+## 2. Matriks Pengujian Unit (Unit Test Suite - 129 Tests Passed)
 
 Per 16 Oktober 2026, seluruh **129 test lulus 100%** dijalankan lewat
 `PYTHONPATH=$PWD/tools python3 tools/run_tests_guarded.py`. Wrapper ini menetralkan
@@ -53,7 +53,7 @@ Jumlah pada tabel di atas menghitung fungsi uji. Angka **129** yang dilaporkan r
 ## 🎛️ 3. Pengujian Software-in-the-Loop (SITL bersama QLC+)
 
 ### 3.1. Skenario Pengujian Loopback 127.0.0.1
-1. **Langkah 1:** Buka QLC+ v4 (`qlc+4`) atau QLC+ v5 (`qlc+5`) dengan memuat template workspace `/home/zzdree/ANDREAS/zzluxora_test.qxw`.
+1. **Langkah 1:** Buka QLC+ v4 (`qlc+4`) atau QLC+ v5 (`qlc+5`) dengan memuat template workspace `showfiles/zzluxora_test.qxw` (atau `showfiles/qlcplus_template.qxw` untuk mode 8CH).
 2. **Langkah 2:** Pastikan Universe 1 di QLC+ terkonfigurasi ke input Art-Net `127.0.0.1` Line 0 (Universe 0) dengan opsi `Passthrough = True`.
 3. **Langkah 3:** Jalankan ZZLUXORA v10, klik tombol `[PLAY]` pada Header Bar.
 4. **Verifikasi Visual:**
