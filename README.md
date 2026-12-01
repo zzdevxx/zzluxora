@@ -8,7 +8,7 @@
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](LICENSE)
 
 > **Portal Unduhan Resmi:** [`https://zzdree.my.id/zzluxora/`](https://zzdree.my.id/zzluxora/) (Installer Windows `ZZLUXORA-Setup-10.1.0.exe` & Simulator DMX512 Interaktif).  
-> Skema rilis naik `+0.1` per pembaruan mulai dari **`v10.0`** (`10.0.0` -> `v10.1` / `10.1.0` -> `v10.2` ...), menggantikan arsip seri lama (`zzluxora-v7`, `zzluxora-v8`, `zzluxora-v8.5`, `zzluxora-v9`).
+> Skema rilis naik `+0.1` per pembaruan mulai dari **`v10.0`** (`10.0.0` -> `v10.1` / `10.1.0` -> `v10.2` ...), menggantikan arsip seri lama (`zzluxora-v7`, `zzluxora-v8`, `zzluxora-v9`).
 
 
 > **Tugas Akhir / Skripsi Sarjana Teknik Komputer**  
