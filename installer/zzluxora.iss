@@ -7,6 +7,8 @@ AppId={{8D6E7B90-4A3F-4E91-B5F2-ZZLUXORA1000}
 AppName=ZZLUXORA
 AppVersion={#MyAppVersion}
 AppVerName=ZZLUXORA v{#MyAppVersion}
+; Clean uninstall: hapus program dan data C yang dipakai build installer.
+; Shortcut sandbox di folder proyek tidak disentuh uninstaller ini.
 AppPublisher=Andreas Restuawanta Christwara (@zzdevxx)
 AppPublisherURL=https://zzdree.my.id/zzluxora/
 AppSupportURL=https://github.com/zzdevxx/zzluxora
@@ -41,3 +43,24 @@ Name: "{autodesktop}\ZZLUXORA"; Filename: "{app}\ZZLUXORA.exe"; Tasks: desktopic
 
 [Run]
 Filename: "{app}\ZZLUXORA.exe"; Description: "{cm:LaunchProgram,ZZLUXORA}"; Flags: nowait postinstall skipifsilent
+
+[UninstallDelete]
+Type: filesandordirs; Name: "{app}"
+Type: filesandordirs; Name: "{localappdata}\ZZLUXORA"
+Type: files; Name: "{localappdata}\ZZLUXORA"
+
+[UninstallRun]
+Filename: "taskkill.exe"; Parameters: "/F /IM ZZLUXORA.exe"; Flags: runhidden waituntilterminated; RunOnceId: "zzluxora-clean-uninstall-taskkill"
+
+[Code]
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  DataDir: String;
+begin
+  if CurUninstallStep <> usPostUninstall then
+    Exit;
+
+  DataDir := ExpandConstant('{localappdata}\ZZLUXORA');
+  if DirExists(DataDir) then
+    DelTree(DataDir, True, True, True);
+end;
