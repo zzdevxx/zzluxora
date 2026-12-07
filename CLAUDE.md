@@ -138,6 +138,7 @@ zzluxora/
 ## 4. Kompatibilitas Multi-Platform & Responsivitas Layar
 
 - **Development & Deployment Utama:** Windows 11 (Laptop Acer Swift 3, `D:\ANDREAS\PERSONAL\zzluxora`, 1920x1080, `.venv` Python 3.15.2).
+- **Lokasi Data Tulis Runtime:** saat berjalan dari checkout proyek, showfile/fixture/audio baru ditulis ke `.appdata/` di akar proyek (di-gitignore); build installer terpasang tetap memakai `%LOCALAPPDATA%\ZZLUXORA` (`ZZLUXORA_DATA_DIR` absolut mengesampingkan keduanya).
 - **Kompatibilitas Layar Kecil (768p):** Tetap terjaga untuk resolusi 1366x768.
 - **Aturan Sizing Responsif:**
   * Default window size: `1200 x 680` px (pas di layar 768p tanpa terpotong panel OS).

@@ -17,7 +17,11 @@ from ui.qt_compat import (
     QProgressBar, QFileDialog, QMessageBox, Qt, Signal, QThread,
 )
 from ui.styles import Theme, CONSOLE_QSS
-from core.paths import ensure as ensure_dir, writable_audio_dir
+from core.paths import (
+    audio_dir as project_audio_dir,
+    ensure as ensure_dir,
+    writable_audio_dir,
+)
 from core.song_library import SongLibrary
 from core.audio_loader import AudioLoader
 
@@ -169,7 +173,17 @@ class AddSongDialog(QDialog if HAS_QT else object):
 
     def _on_browse_local(self) -> None:
         audio_root = writable_audio_dir()
-        init_dir = str(audio_root) if audio_root.exists() else ""
+        try:
+            has_user_audio = any(audio_root.iterdir())
+        except OSError:
+            has_user_audio = False
+        bundled_audio = project_audio_dir()
+        if has_user_audio:
+            init_dir = str(audio_root)
+        elif bundled_audio.exists():
+            init_dir = str(bundled_audio)
+        else:
+            init_dir = ""
         path, _ = QFileDialog.getOpenFileName(
             self,
             "Select Audio File",

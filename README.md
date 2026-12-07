@@ -52,6 +52,14 @@ Proyek ini merupakan perangkat lunak konsol utama dari ekosistem riset terintegr
 
 ---
 
+## Lokasi Data Runtime
+
+- **Menjalankan dari checkout proyek (sandbox/dev):** semua berkas tulis baru (showfile pengguna, profil fixture kustom, audio impor/YouTube) disimpan ke `.appdata/` di dalam folder proyek. Folder bawaan `fixtures/`, `showfiles/`, dan `data/audio/` tetap utuh.
+- **Menjalankan hasil instalasi Windows (`ZZLUXORA-Setup-*.exe`):** data pengguna disimpan di `%LOCALAPPDATA%\ZZLUXORA\`.
+- **Override isolasi:** atur environment variable `ZZLUXORA_DATA_DIR` ke path absolut.
+
+---
+
 ## Menjalankan Core Engine (CLI Standalone)
 
 Untuk menguji mesin komputasi sinyal dan transmisi Art-Net secara mandiri tanpa GUI:

@@ -31,5 +31,6 @@ logs/
 output/
 temp/
 out/
+.appdata/
 *.zlx.bak
 memory/*.db

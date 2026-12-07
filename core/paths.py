@@ -3,9 +3,20 @@ Project path resolution for ZZLUXORA.
 
 Read-only bundled assets (fixtures, showfiles, icons) resolve relative to
 ``_MEIPASS`` when frozen with PyInstaller or the repository root in dev mode.
-Writable runtime paths (user showfiles, custom fixtures, imported audio) map to
-``%LOCALAPPDATA%/ZZLUXORA`` (Windows) or ``~/.local/share/ZZLUXORA`` (POSIX)
-when running as a frozen executable so standard non-admin installs work cleanly.
+
+Writable runtime paths (user showfiles, custom fixtures, imported audio) resolve
+through a single root, ``user_data_dir()``, in this order:
+
+1. the absolute path held by the ``ZZLUXORA_DATA_DIR`` environment variable,
+   which lets a test run or a second installation use an isolated directory;
+2. ``%LOCALAPPDATA%/ZZLUXORA`` (Windows) or ``~/.local/share/ZZLUXORA`` (POSIX)
+   when running as a frozen executable, so standard non-admin installs work;
+3. ``<repo>/.appdata`` when running from a checkout, so a development run never
+   writes into the bundled read-only folders.
+
+The bundled ``fixtures/``, ``showfiles/`` and ``data/audio/`` folders stay
+read-only: they are what ships with the repository and what a fresh install
+offers as ready-made content.
 """
 
 from __future__ import annotations
@@ -13,6 +24,21 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
+
+DATA_DIR_ENV_VAR = "ZZLUXORA_DATA_DIR"
+"""Environment variable that redirects every writable runtime path."""
+
+APP_DATA_DIR_NAME = ".appdata"
+"""Folder inside the checkout that receives runtime writes in dev mode."""
+
+
+class DataDirOverrideError(ValueError, RuntimeError):
+    """Raised when ``ZZLUXORA_DATA_DIR`` does not hold an absolute path.
+
+    Derives from both ``ValueError`` and ``RuntimeError`` because the value is
+    invalid *and* the runtime cannot continue without a usable data directory,
+    so callers may catch whichever of the two they consider natural.
+    """
 
 
 def is_frozen() -> bool:
@@ -34,16 +60,42 @@ def bundle_root() -> Path:
 REPO_ROOT = bundle_root()
 
 
+def _data_dir_from_env() -> Path | None:
+    """Absolute data directory requested through the environment, if any.
+
+    A relative value is rejected rather than resolved against the current
+    working directory, because the working directory of a frozen app or of a
+    scheduled task is not a stable place to keep user data.
+    """
+    raw = os.environ.get(DATA_DIR_ENV_VAR)
+    if raw is None:
+        return None
+    candidate = raw.strip()
+    if not candidate:
+        return None
+    path = Path(candidate)
+    if not path.is_absolute():
+        raise DataDirOverrideError(
+            f"{DATA_DIR_ENV_VAR} must hold an absolute path, got {raw!r}. "
+            "Use an absolute location such as 'C:/zzluxora-data' or "
+            "'/home/user/.zzluxora-data'."
+        )
+    return path.resolve()
+
+
 def user_data_dir() -> Path:
-    """Writable directory for user data when installed, or REPO_ROOT in dev."""
-    if not is_frozen():
-        return REPO_ROOT
-    if os.name == "nt":
-        base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or str(Path.home())
-        return Path(base).resolve() / "ZZLUXORA"
-    xdg = os.environ.get("XDG_DATA_HOME")
-    base_dir = Path(xdg) if xdg else Path.home() / ".local" / "share"
-    return base_dir.resolve() / "ZZLUXORA"
+    """Writable root for runtime data (showfiles, custom fixtures, audio)."""
+    override = _data_dir_from_env()
+    if override is not None:
+        return ensure(override)
+    if is_frozen():
+        if os.name == "nt":
+            base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or str(Path.home())
+            return ensure(Path(base).resolve() / "ZZLUXORA")
+        xdg = os.environ.get("XDG_DATA_HOME")
+        base_dir = Path(xdg) if xdg else Path.home() / ".local" / "share"
+        return ensure(base_dir.resolve() / "ZZLUXORA")
+    return ensure(REPO_ROOT / APP_DATA_DIR_NAME)
 
 
 def asset_path(*parts: str) -> Path:
@@ -73,17 +125,17 @@ def docs_dir() -> Path:
 
 def writable_fixtures_dir() -> Path:
     """Writable directory for custom fixture profiles (.zfx)."""
-    return user_data_dir() / "fixtures" if is_frozen() else fixtures_dir()
+    return ensure(user_data_dir() / "fixtures")
 
 
 def writable_showfiles_dir() -> Path:
     """Writable directory for user showfiles (.zlx)."""
-    return user_data_dir() / "showfiles" if is_frozen() else showfiles_dir()
+    return ensure(user_data_dir() / "showfiles")
 
 
 def writable_audio_dir() -> Path:
     """Writable directory for downloaded/imported audio files."""
-    return user_data_dir() / "data" / "audio" if is_frozen() else audio_dir()
+    return ensure(user_data_dir() / "data" / "audio")
 
 
 def ensure(directory: Path) -> Path:
@@ -93,7 +145,10 @@ def ensure(directory: Path) -> Path:
 
 
 __all__ = [
+    "APP_DATA_DIR_NAME",
+    "DATA_DIR_ENV_VAR",
     "REPO_ROOT",
+    "DataDirOverrideError",
     "asset_path",
     "audio_dir",
     "bundle_root",

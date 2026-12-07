@@ -33,24 +33,22 @@ def check_firmware_parity(failures: list[str]) -> None:
         print("[SKIP] esp32-artnet-dmx or zzluxora-thesis sibling not found.")
         return
 
-    files = (
-        "artnet_dmx_final.ino",
-        "artnet_dmx_prompt.txt",
-        "artnet_dmx_v1.txt",
-        "artnet_dmx_v2.txt",
-        "artnet_dmx_v3.txt",
-        "artnet_dmx_v4.txt",
-        "artnet_dmx_v5.txt",
-    )
-    for name in files:
-        a = fw_dir / name
-        b = thesis_artnet / name
-        if not a.is_file() or not b.is_file():
-            failures.append(f"Missing firmware file pair: {a} <-> {b}")
-            continue
-        if sha256_file(a) != sha256_file(b):
-            failures.append(f"SHA-256 mismatch: {a} != {b}")
-    print(f"[OK] Checked {len(files)} firmware files between esp32-artnet-dmx and zzluxora-thesis.")
+    source_files = {path.name for path in fw_dir.glob("artnet_dmx_*") if path.is_file()}
+    mirror_files = {path.name for path in thesis_artnet.glob("artnet_dmx_*") if path.is_file()}
+    missing_mirrors = sorted(source_files - mirror_files)
+    missing_sources = sorted(mirror_files - source_files)
+    for name in missing_mirrors:
+        failures.append(f"Missing thesis firmware mirror: {fw_dir / name} -> {thesis_artnet / name}")
+    for name in missing_sources:
+        failures.append(f"Unexpected thesis firmware file without source: {thesis_artnet / name}")
+
+    matched = sorted(source_files & mirror_files)
+    for name in matched:
+        source = fw_dir / name
+        mirror = thesis_artnet / name
+        if sha256_file(source) != sha256_file(mirror):
+            failures.append(f"SHA-256 mismatch: {source} != {mirror}")
+    print(f"[OK] Checked {len(matched)} paired firmware files between esp32-artnet-dmx and zzluxora-thesis.")
 
 
 def check_fixture_parity(failures: list[str]) -> None:
