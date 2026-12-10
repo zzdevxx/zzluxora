@@ -55,7 +55,9 @@ class MainWindow(QMainWindow if HAS_QT else object):
         super().__init__()
         self.setWindowTitle("ZZLUXORA")
         self.resize(1200, 680)
-        self.setMinimumSize(960, 560)
+        # 1200 is the narrowest width measured free of clipped controls
+        # (layout audit, 10 Dec 2026); the deck stays responsive above it.
+        self.setMinimumSize(1200, 560)
         self.setStyleSheet(CONSOLE_QSS)
 
         # Set Window and Taskbar Icon

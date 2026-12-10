@@ -436,12 +436,14 @@ class FixtureListPanel(QWidget if HAS_QT else object):
 
         self.btn_add = QPushButton("+")
         self.btn_add.setFixedSize(24, 22)
+        self.btn_add.setProperty("compact", True)
         self.btn_add.setToolTip("Open Fixture Library to drag & drop fixtures to grid")
         self.btn_add.clicked.connect(self.add_requested.emit)
         bar.addWidget(self.btn_add)
 
         self.btn_remove = QPushButton("-")
         self.btn_remove.setFixedSize(24, 22)
+        self.btn_remove.setProperty("compact", True)
         self.btn_remove.setToolTip("Remove the selected fixture(s)")
         self.btn_remove.setEnabled(False)
         self.btn_remove.clicked.connect(self._on_remove_clicked)
@@ -449,6 +451,7 @@ class FixtureListPanel(QWidget if HAS_QT else object):
 
         self.btn_up = QPushButton("▲")
         self.btn_up.setFixedSize(24, 22)
+        self.btn_up.setProperty("compact", True)
         self.btn_up.setToolTip("Move selected fixture up in sequence order")
         self.btn_up.setEnabled(False)
         self.btn_up.clicked.connect(lambda: self._on_move_clicked(-1))
@@ -456,6 +459,7 @@ class FixtureListPanel(QWidget if HAS_QT else object):
 
         self.btn_down = QPushButton("▼")
         self.btn_down.setFixedSize(24, 22)
+        self.btn_down.setProperty("compact", True)
         self.btn_down.setToolTip("Move selected fixture down in sequence order")
         self.btn_down.setEnabled(False)
         self.btn_down.clicked.connect(lambda: self._on_move_clicked(1))

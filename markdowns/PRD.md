@@ -23,7 +23,7 @@ Aplikasi mentransmisikan data pencahayaan menggunakan protokol standar internasi
   * Transisi instan antara lagu riang/sukacita (*praise*) dan lagu khidmat/penyembahan (*worship*).
 - **Perangkat Keras Target:**
   * Laptop Utama (Pengembangan & Panggung): Acer Swift 3 (Windows 11 64-bit, resolusi 1920x1080, `.venv` Python 3.15.2).
-  * Baseline Kompatibilitas Layar Kecil & Lintas OS: 1366x768 (termasuk Linux Mint 64-bit).
+  * Baseline Kompatibilitas Layar Kecil: 1366x768 pada Windows 10/11 64-bit.
   * Hardware Node: ESP32 DevKit V1 + Modul MAX485 + LCD 16x2 + Lampu PAR LED RGBW.
 
 ---
@@ -114,8 +114,9 @@ Aplikasi mentransmisikan data pencahayaan menggunakan protokol standar internasi
    * Laju transmisi paket UDP Art-Net pada timer 23 ms ($\approx 43.5\text{ Hz}$, kuantisasi 1 ms). Laju analisis STFT 43.07 FPS (23.22 ms per hop) adalah metrik terpisah; keduanya tidak disinkronkan dan laju wire DMX belum diukur.
 2. **Keandalan & Thread Safety:**
    * Proses analisis audio STFT dan pengunduhan YouTube wajib berjalan di thread terpisah (`QThread` / Worker) agar GUI tidak pernah mengalami kondisi *Not Responding* (ANR).
-3. **Kompatibilitas Lintas Sistem Operasi:**
-   * 100% berjalan identik di Linux Mint 21+ dan Windows 10/11 64-bit tanpa modifikasi kode sumber melalui `ui/qt_compat.py`.
+3. **Platform Resmi (Windows 10/11 64-bit):**
+   * Aplikasi berjalan di Windows 10 atau Windows 11 64-bit. `core/platform_gate.py` menolak Linux, macOS, dan Windows versi lama dengan pesan yang jelas; `run.sh` juga menolak host non-Windows.
+   * Lapisan `ui/qt_compat.py` tetap mendukung PySide6 maupun PyQt6 di Windows.
 4. **Kepatuhan Protokol DMX:**
    * Konstruksi paket biner Art-Net 4 mematuhi spesifikasi ArtDmx 530 byte:
      `"Art-Net\0"` (8B) + OpCode `0x5000` (2B, LE) + ProtVer `14` (2B, BE) + Sequence (1B) + Physical (1B) + SubNet/Net/Universe (2B) + Length `512` (2B, BE) + Data DMX (512B).

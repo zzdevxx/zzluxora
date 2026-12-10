@@ -8,18 +8,18 @@ framework: "PySide6 / PyQt6 (Qt6 QSS & QPainter)"
 tokens:
   colors:
     surface:
-      bg_root: "#1e2024"
-      bg_surface: "#242830"
-      bg_elevated: "#2d323c"
-      surface_void: "#07080a"
-      surface_obsidian: "#101319"
-      surface_trough: "#14161a"
-      surface_input: "#181a1f"
-      surface_hover: "#383f4d"
-      surface_cap: "#353b47"
+      bg_root: "#1e1e1e"
+      bg_surface: "#262626"
+      bg_elevated: "#2f2f2f"
+      surface_void: "#080808"
+      surface_obsidian: "#111111"
+      surface_trough: "#151515"
+      surface_input: "#191919"
+      surface_hover: "#3a3a3a"
+      surface_cap: "#383838"
     border:
-      subtle: "#333844"
-      strong: "#4a5264"
+      subtle: "#383838"
+      strong: "#4f4f4f"
       highlight: "#06b6d4"
     accent:
       amber: "#f59e0b"
@@ -37,12 +37,12 @@ tokens:
       info_bg: "#1e3a5f"
       info_border: "#2563eb"
       active_cue_bg: "#243322"
-      executor_active_bg: "#1f2937"
+      executor_active_bg: "#262626"
     typography:
       text_primary: "#ffffff"
-      text_secondary: "#cbd5e1"
-      text_muted: "#94a3b8"
-      text_contrast_unpatched: "#cbd5e1"
+      text_secondary: "#d4d4d4"
+      text_muted: "#a3a3a3"
+      text_contrast_unpatched: "#d4d4d4"
     channels:
       dimmer: "#d97706"
       red: "#dc2626"
@@ -61,26 +61,26 @@ tokens:
       gobo: "#0284c7"
       prism: "#6366f1"
       program: "#9333ea"
-      speed: "#475569"
+      speed: "#525252"
       effect: "#ec4899"
-      maintenance: "#4a5264"
-      empty: "#282c34"
+      maintenance: "#4f4f4f"
+      empty: "#2c2c2c"
     hardware:
-      fader_cap_top: "#434a58"
-      fader_cap_mid: "#353b47"
-      fader_cap_bot: "#22262e"
-      fader_rib_highlight: "#4a5264"
-      fader_rib_shadow: "#14161a"
+      fader_cap_top: "#474747"
+      fader_cap_mid: "#383838"
+      fader_cap_bot: "#242424"
+      fader_rib_highlight: "#4f4f4f"
+      fader_rib_shadow: "#151515"
       fader_clear_bg: "#2d1414"
-      tick_major: "#64748b"
-      tick_minor: "#383e4c"
-      truss_chord: "#2d3340"
-      truss_brace: "#1e222a"
-      rigging_clamp: "#717b8f"
-      rigging_knob: "#808a9d"
-      cooling_fin: "#242a38"
-      fixture_chassis: "#14171f"
-      yoke_bracket: "#404654"
+      tick_major: "#6b6b6b"
+      tick_minor: "#3c3c3c"
+      truss_chord: "#343434"
+      truss_brace: "#232323"
+      rigging_clamp: "#797979"
+      rigging_knob: "#8a8a8a"
+      cooling_fin: "#2a2a2a"
+      fixture_chassis: "#161616"
+      yoke_bracket: "#444444"
 
   typography:
     display:
@@ -127,7 +127,7 @@ The design language of **ZZLUXORA v10** is rooted in the industrial reality of p
 In low-light Front-of-House (FOH) environments, the console surface must not illuminate the operator's face with bright glare, nor should it fatigue the eyes during hours of rehearsal. It uses a matte obsidian chassis with high-contrast functional luminescent accents.
 
 ### Core Doctrine: The 10% Accent Rule
-- Exactly 90% of the UI surface is composed of matte dark neutrals (`#1e2024` to `#242830`) and dark trough framing (`#14161a`).
+- Exactly 90% of the UI surface is composed of matte dark neutrals (`#1e1e1e` to `#262626`) and dark trough framing (`#151515`).
 - At most 10% of any view is occupied by high-contrast functional accents:
   - **grandMA Amber Gold (`#f59e0b`)**: Master Dimmer authority, primary tab indicator, active cue focus.
   - **Neon Cyan (`#06b6d4`)**: DMX channel fader rails, selection rings, active telemetry.
@@ -138,8 +138,8 @@ In low-light Front-of-House (FOH) environments, the console surface must not ill
 
 ## 2. Colors & Contrast
 - **WCAG AAA Compliance**: Minimum 7:1 contrast for high-rate DMX values; 4.5:1 for secondary parameter labels.
-- **Tonal Layering**: Depth is achieved via pure planar stepping (`#1e2024` -> `#242830` -> `#2d323c`) and crisp 1px borders (`#333844` / `#4a5264`), never via fuzzy drop shadows or artificial glow.
-- **No Un-Tinted Neutrals**: Neutral darks are delicately tinted with slate/blue undertones (`oklch(12% 0.005 260)`) to match hardware anodized aluminum.
+- **Tonal Layering**: Depth is achieved via pure planar stepping (`#1e1e1e` -> `#262626` -> `#2f2f2f`) and crisp 1px borders (`#383838` / `#4f4f4f`), never via fuzzy drop shadows or artificial glow.
+- **Pure Neutral Greys**: every surface, border, and text grey is strictly neutral (`R = G = B`), with no slate or blue cast. The owner requirement of 10 December 2026 is a pure dark grey console; saturated colour is reserved for meaning (DMX channels, status, master).
 - **Zero Gray-on-Color**: Labels on colored tags are rendered in pure white `#ffffff` or dark obsidian `#14161a`, never washed-out mid-gray.
 
 ---
@@ -157,22 +157,23 @@ In low-light Front-of-House (FOH) environments, the console surface must not ill
   - Level 3: Program View Bar (6 Workspaces on left, Art-Net status badge, `[BLACKOUT]`, `[PLAY]` on right).
 - **Workspaces**:
   - Grid matrices maintain maximum 24 columns with 46x46px cells for optimal 768p and 1080p fit.
-  - Mixer desk spans 513 faders (Grand Master 68x230px, Channels 52x190px).
+  - Mixer desk spans 513 faders (Grand Master 68x275px fixed, Channels 52x230-255px).
 
 ---
 
 ## 5. Elevation, Shapes & Depth
 - **Zero Decorative Shadow**: FOH lighting operators need crisp boundaries, not diffuse light clouds.
-- **Physical Bevels**: Controls use subtle 1px highlight top borders (`#4a5264`) and 1px shadow bottoms (`#14161a`) to simulate mechanical keycaps.
+- **Physical Bevels**: Controls use subtle 1px highlight top borders (`#4f4f4f`) and 1px shadow bottoms (`#151515`) to simulate mechanical keycaps.
 - **Radius Hierarchy**: 4px for buttons and grid cells, 6px for floating windows and dialog panels, 2px for slider caps.
 
 ---
 
 ## 6. Hardware Tactility & Signature Widgets
 - **Tactile Fader (`TactileFader`)**:
-  - Backlit LED groove with dual-pass light-pipe diffusion.
-  - Physical ribbed cap with dual-line highlights and shadows.
-  - Engraved analog scale markings (`FL`, `50`, `0`).
+  - Long thin recessed rail with a cut inner shadow, matching the physical MA strip.
+  - Tall ribbed cap: full-width grip grooves, each one highlight over shadow, with a painted white index line.
+  - Dense analog scale on both sides (`FL`, `50`, `0` labels), with a diamond at the centre detent.
+  - Restrained level indicator: neutral grey on channels, amber on the Grand Master only, no glow.
   - Touch-safe quick-zero action button.
 - **Master Playback Transport (`[GO+]`)**:
   - Commanding 48px height, 2px green glowing border, live countdown progress bar for active crossfades.
@@ -191,7 +192,7 @@ In low-light Front-of-House (FOH) environments, the console surface must not ill
 | Decorative em-dashes (`—`) | Clean console delimiters: pipe `\|` or colon `:` |
 | Fake cyberpunk orbs / glowing text shadows | Crisp vector geometry with luminescent core fills |
 | Generic blue/green web buttons (`#2563eb`) | Industrial console emerald (`#16a34a`) & dark sapphire (`#1e3a5f`) |
-| Unpatched numbers fading into darkness | High-contrast `#cbd5e1` numbers with crisp contrast |
+| Unpatched numbers fading into darkness | High-contrast `#d4d4d4` numbers with crisp contrast |
 
 ---
 

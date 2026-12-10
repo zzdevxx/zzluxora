@@ -217,7 +217,7 @@ class TestUIModules(unittest.TestCase):
 
     def test_theme_tokens(self):
         from ui.styles import Theme
-        self.assertEqual(Theme.BG_ROOT, "#1e2024")
+        self.assertEqual(Theme.BG_ROOT, "#1e1e1e")
         self.assertEqual(Theme.TEXT_PRIMARY, "#ffffff")
         self.assertEqual(Theme.ACCENT_AMBER, "#f59e0b")
         self.assertEqual(Theme.ACCENT_CYAN, "#06b6d4")
@@ -230,7 +230,7 @@ class TestUIModules(unittest.TestCase):
         app = QApplication.instance() or QApplication(["-platform", "offscreen"])
         from ui.widgets.tactile_fader import TactileFader
         self.assertEqual(Theme.STATUS_SUCCESS_BG, "#143521")
-        self.assertEqual(Theme.RIGGING_CLAMP, "#717b8f")
+        self.assertEqual(Theme.RIGGING_CLAMP, "#797979")
         fader = TactileFader(channel_id=3, initial_value=10)
         fader.set_fixture_tag("AL36-1:DIM")
         self.assertEqual(fader.fixture_tag, "AL36-1:DIM")
@@ -298,7 +298,7 @@ class TestUIModules(unittest.TestCase):
         self._application()
         from ui.panels.address_tab import DMXChannelBox
         box = DMXChannelBox(99)
-        self.assertEqual(box.lbl_num.styleSheet().find("#cbd5e1") >= 0, True)
+        self.assertEqual(box.lbl_num.styleSheet().find("#d4d4d4") >= 0, True)
         box.close()
 
     def test_icon_hamburger_is_vector_icon(self):
@@ -541,9 +541,34 @@ class TestUIModules(unittest.TestCase):
     def test_design_token_palette_preserves_required_legacy_values(self):
         from ui.styles import Theme
         self.assertEqual(Theme.STATUS_SUCCESS_BG, "#143521")
-        self.assertEqual(Theme.TEXT_CONTRAST_UNPATCHED, "#cbd5e1")
-        self.assertEqual(Theme.FADER_RIB_HIGHLIGHT, "#4a5264")
+        self.assertEqual(Theme.TEXT_CONTRAST_UNPATCHED, "#d4d4d4")
+        self.assertEqual(Theme.FADER_RIB_HIGHLIGHT, "#4f4f4f")
         self.assertEqual(Theme.FADER_CLEAR_BG, "#2d1414")
+
+    def test_grey_surfaces_are_neutral_without_blue_cast(self):
+        """Owner requirement: the console chrome is pure dark grey.
+
+        Every surface, border and text grey must have R=G=B. Semantic
+        colours (DMX channels, status) stay saturated because they carry
+        meaning.
+        """
+        from ui.styles import Theme
+        greys = {
+            "BG_ROOT": Theme.BG_ROOT,
+            "BG_SURFACE": Theme.BG_SURFACE,
+            "BG_ELEVATED": Theme.BG_ELEVATED,
+            "SURFACE_INPUT": Theme.SURFACE_INPUT,
+            "SURFACE_TROUGH": Theme.SURFACE_TROUGH,
+            "SURFACE_HOVER": Theme.SURFACE_HOVER,
+            "SURFACE_CAP": Theme.SURFACE_CAP,
+            "BORDER_SUBTLE": Theme.BORDER_SUBTLE,
+            "BORDER_STRONG": Theme.BORDER_STRONG,
+            "TEXT_SECONDARY": Theme.TEXT_SECONDARY,
+            "TEXT_MUTED": Theme.TEXT_MUTED,
+        }
+        for name, hex_value in greys.items():
+            r, g, b = (int(hex_value[i:i + 2], 16) for i in (1, 3, 5))
+            self.assertEqual((r, g, b), (r, r, r), f"{name}={hex_value} must be a neutral grey")
 
     def test_ui_panels_import(self):
         from ui.panels.address_tab import AddressTab

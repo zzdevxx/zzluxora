@@ -10,6 +10,8 @@
 > **Portal Unduhan Resmi:** [`https://zzdree.my.id/zzluxora/`](https://zzdree.my.id/zzluxora/) (Installer Windows `ZZLUXORA-Setup-10.1.0.exe` & Simulator DMX512 Interaktif).  
 > Skema rilis naik `+0.1` per pembaruan mulai dari **`v10.0`** (`10.0.0` -> `v10.1` / `10.1.0` -> `v10.2` ...), menggantikan arsip seri lama (`zzluxora-v7`, `zzluxora-v8`, `zzluxora-v9`).
 
+> **Platform: Windows 10 atau Windows 11 (64-bit) saja.** ZZLUXORA menolak berjalan di Linux, macOS, dan Windows versi lama dengan pesan yang jelas, baik dari `main.py` maupun `run.sh`. Launcher resmi adalah `run.bat` atau `ZZLUXORA.exe` hasil installer.
+
 
 > **Tugas Akhir / Skripsi Sarjana Teknik Komputer**  
 > **Judul:** *"Rancang Bangun Sistem Audio-Reactive Lighting Design Berbasis Analisis Mood Lagu Rohani dengan Pemetaan Warna HSV-RGBW dan Protokol Art-Net DMX512"*  
@@ -76,17 +78,12 @@ Untuk menguji mesin komputasi sinyal dan transmisi Art-Net secara mandiri tanpa 
 
 ## Menjalankan Pengujian (Unit Tests)
 
-```bash
-# Linux / macOS
-PYTHONPATH=$PWD/tools python3 tools/run_tests_guarded.py
-```
-
 ```powershell
 # Windows PowerShell (venv Python 3.15.2)
 $env:PYTHONPATH="$PWD\tools"; .\.venv\Scripts\python.exe tools\run_tests_guarded.py
 ```
 
-Ini adalah runner resmi. `python -m unittest discover -s tests` **jangan** dipakai: perintah itu ikut mengumpulkan berkas gaya-pytest (menghitung ganda) dan dapat memunculkan dialog `QMessageBox`. `run_tests_guarded.py` menetralkan dialog dan memilih runner per berkas. Suite saat ini mengumpulkan **206 test unik** (175 unittest + 31 pytest); hasil terakhir mencatat 205 lulus dan 1 dilewati.
+Ini adalah runner resmi. `python -m unittest discover -s tests` **jangan** dipakai: perintah itu ikut mengumpulkan berkas gaya-pytest (menghitung ganda) dan dapat memunculkan dialog `QMessageBox`. `run_tests_guarded.py` menetralkan dialog dan memilih runner per berkas. Suite saat ini mengumpulkan **220 test unik** (189 unittest + 31 pytest); hasil terakhir mencatat 219 lulus dan 1 dilewati.
 
 > Catatan bahan uji: 10 berkas WAV di `data/audio/` adalah **audio sintetis** yang dibangkitkan `tools/generate_benchmark_audio.py` (12 detik, 22.050 Hz, mono) dan dinamai menurut lagu referensi; ini **bukan rekaman berlisensi**. Untuk bahan uji persepsi, gunakan `tools/fetch_test_audio.py` yang mengunduh audio nyata beserta sidecar provenance.
 

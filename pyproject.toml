@@ -9,6 +9,10 @@ description = "Audio-Reactive Intelligent Stage Lighting Console with Art-Net 4 
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
+classifiers = [
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Environment :: Win32 (MS Windows)",
+]
 authors = [
     { name = "Andreas Christwara", email = "contact@zzdree.my.id" },
 ]

@@ -7,7 +7,6 @@ Dosen Pembimbing: Mario Norman Syah, S.Pd., M.Eng.
 
 from __future__ import annotations
 import argparse
-import os
 import sys
 import time
 from pathlib import Path
@@ -19,6 +18,7 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from core.paths import asset_path
+from core.platform_gate import UnsupportedPlatformError, require_supported_platform
 from core.version import APP_VERSION
 
 from core import (
@@ -92,11 +92,17 @@ def build_argument_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
+    # ZZLUXORA is a Windows 10/11 console. Refuse every other host up front so
+    # the failure is a clear message, not a Qt or path error later on.
+    try:
+        require_supported_platform()
+    except UnsupportedPlatformError as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        sys.exit(1)
+
     args = build_argument_parser().parse_args(argv)
 
-    # If --cli, or running headless on Linux/macOS without X11/Wayland display, run CLI
-    is_headless_posix = (os.name != "nt") and ("DISPLAY" not in os.environ and "WAYLAND_DISPLAY" not in os.environ)
-    if args.cli or is_headless_posix:
+    if args.cli:
         run_cli_demo(target_ip=args.ip, duration=args.duration)
     else:
         # Check if Qt (PySide6 or PyQt6) is available for GUI
@@ -112,7 +118,9 @@ def main(argv: list[str] | None = None) -> None:
             window = MainWindow()
             if args.project:
                 window.load_project_file(args.project, notify=False)
-            window.show()
+            # Stage consoles are operated maximized; the layout stays responsive
+            # from the 960x560 minimum up to a 1080p desktop.
+            window.showMaximized()
             sys.exit(app.exec())
         except ImportError as e:
             print(f"Qt GUI runtime not available ({e}). Running CLI engine mode...")

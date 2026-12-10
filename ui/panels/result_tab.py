@@ -125,6 +125,8 @@ class ResultTab(QWidget if HAS_QT else object):
         # Right: Russell 2D Plane Display
         right_box = QGroupBox("Russell Emotion Plane Mapping (Valence-Arousal)")
         right_box.setStyleSheet(f"QGroupBox {{ font-weight: 700; color: {Theme.TEXT_PRIMARY}; }}")
+        # Keep the panel wide enough for its own title and palette text at 960px.
+        right_box.setMinimumWidth(440)
         right_layout = QVBoxLayout(right_box)
 
         self.russell_plane = RussellPlaneWidget()
@@ -136,7 +138,12 @@ class ResultTab(QWidget if HAS_QT else object):
         right_layout.addWidget(self.lbl_palette_desc)
 
         splitter.addWidget(right_box)
-        splitter.setSizes([550, 450])
+        # Three panes: song list (fixed 210), metrics table, Russell plane.
+        # Two sizes for three panes left the Russell panel at width 0, invisible.
+        splitter.setStretchFactor(0, 0)
+        splitter.setStretchFactor(1, 1)
+        splitter.setStretchFactor(2, 1)
+        splitter.setSizes([210, 1050, 630])
         main_layout.addWidget(splitter, 1)
 
     def _refresh_song_list(self) -> None:

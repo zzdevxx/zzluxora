@@ -8,7 +8,8 @@ from __future__ import annotations
 
 from ui.qt_compat import (
     HAS_QT, QWidget, QVBoxLayout, QLabel, QLineEdit, QInputDialog,
-    Qt, Signal, QRectF, QPointF, QPainter, QColor, QPen, QBrush, QLinearGradient, QFont
+    Qt, Signal, QRectF, QPointF, QPainter, QColor, QPen, QBrush, QLinearGradient, QFont,
+    QPolygonF
 )
 from ui.styles import Theme
 
@@ -44,9 +45,9 @@ class TactileFader(QWidget if HAS_QT else object):
             # The master is the dominant control and keeps its fixed height, so
             # it stays taller than the channel strip at every resolution.
             self.setMaximumHeight(275)
-            self.cap_width = 44
-            self.cap_height = 24
-            self.track_width = 6
+            self.cap_width = 38
+            self.cap_height = 42
+            self.track_width = 3
             self.top_margin = 22
             self.bottom_margin = 52
         else:
@@ -56,9 +57,9 @@ class TactileFader(QWidget if HAS_QT else object):
             # the dominant control at every resolution.
             self.setMinimumHeight(230)
             self.setMaximumHeight(255)
-            self.cap_width = 32
-            self.cap_height = 20
-            self.track_width = 4
+            self.cap_width = 30
+            self.cap_height = 34
+            self.track_width = 3
             self.top_margin = 18
             self.bottom_margin = 48
 
@@ -216,86 +217,109 @@ class TactileFader(QWidget if HAS_QT else object):
             header_str,
         )
 
-        # Analog Calibration Scale Lines (Tick Marks) with Engraved Labels
+        # Analog calibration scale: dense minor ticks on both sides, long
+        # quarter ticks with engraved labels, like the printed MA fader strip.
         track_len = y_bottom - y_top
         scale_labels = {1.0: "FL", 0.5: "50", 0.0: "0"}
         painter.setFont(QFont("JetBrains Mono", 7, QFont.Bold))
 
-        for step in [0.0, 0.25, 0.5, 0.75, 1.0]:
+        for index in range(17):
+            step = index / 16.0
             ty = y_bottom - (step * track_len)
-            is_major = step in (0.0, 0.5, 1.0)
-            tick_w = 6 if is_major else 3
+            is_major = index % 4 == 0
+            is_quarter = index % 2 == 0 and not is_major
             if is_major:
                 painter.setPen(QPen(QColor(Theme.TICK_MAJOR), 1.5))
+                tick_w = 9
+            elif is_quarter:
+                painter.setPen(QPen(QColor(Theme.TICK_MINOR), 1.2))
+                tick_w = 6
             else:
                 painter.setPen(QPen(QColor(Theme.TICK_MINOR), 1.0))
+                tick_w = 4
 
-            # Left and Right ticks
-            painter.drawLine(QPointF(cx - 14 - tick_w, ty), QPointF(cx - 14, ty))
-            painter.drawLine(QPointF(cx + 14, ty), QPointF(cx + 14 + tick_w, ty))
+            painter.drawLine(QPointF(cx - 4 - tick_w, ty), QPointF(cx - 4, ty))
+            painter.drawLine(QPointF(cx + 4, ty), QPointF(cx + 4 + tick_w, ty))
 
-            # Engraved analog scale label next to major ticks
             if is_major and step in scale_labels:
-                lbl_str = scale_labels[step]
                 painter.setPen(QColor(Theme.TEXT_MUTED))
-                label_rect = QRectF(0, ty - 6, max(12.0, cx - 14), 12)
-                painter.drawText(label_rect, Qt.AlignRight | Qt.AlignVCenter, lbl_str)
+                label_rect = QRectF(0, ty - 6, max(12.0, cx - 15), 12)
+                painter.drawText(label_rect, Qt.AlignRight | Qt.AlignVCenter, scale_labels[step])
 
-        # 4. Fader Groove / Recessed Track
-        track_rect = QRectF(cx - self.track_width / 2.0, y_top - 2, self.track_width, track_len + 4)
+        # Diamond marks the centre detent, the same reference point the
+        # physical strip prints between two faders.
+        mid_y = y_bottom - (0.5 * track_len)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor(Theme.TICK_MAJOR))
+        painter.drawPolygon(QPolygonF([
+            QPointF(cx + 17, mid_y - 2.5),
+            QPointF(cx + 19.5, mid_y),
+            QPointF(cx + 17, mid_y + 2.5),
+            QPointF(cx + 14.5, mid_y),
+        ]))
+
+        # 4. Recessed Fader Rail
+        track_rect = QRectF(cx - self.track_width / 2.0, y_top - 3, self.track_width, track_len + 6)
         painter.setPen(Qt.NoPen)
         painter.setBrush(QColor(Theme.SURFACE_TROUGH))
-        painter.drawRoundedRect(track_rect, 2, 2)
+        painter.drawRoundedRect(track_rect, self.track_width / 2.0, self.track_width / 2.0)
 
-        # 5. Illuminated LED Groove (Dual-Pass Backlit Light-Pipe Diffusion)
+        # Cut inner shadow so the rail reads as a groove, not a painted line.
+        painter.setPen(QPen(QColor(Theme.SURFACE_VOID), 1))
+        painter.drawLine(QPointF(cx, y_top - 2), QPointF(cx, y_bottom + 2))
+
+        # 5. Level indicator: a restrained lit segment. Colour is reserved for
+        # the master; channels stay neutral so the desk does not glow 512 times.
         cap_y = self._cap_center_y()
         led_height = y_bottom - cap_y
         if led_height > 0:
-            accent_base = QColor(Theme.ACCENT_AMBER if self.is_master else Theme.ACCENT_CYAN)
-
-            # Pass 1: Soft Outer Light-Pipe Glow Diffusion
-            diffuse_color = QColor(accent_base)
-            diffuse_color.setAlpha(65)
-            diffuse_rect = QRectF(cx - (self.track_width / 2.0) - 1.5, cap_y, self.track_width + 3.0, led_height)
-            painter.setBrush(QBrush(diffuse_color))
-            painter.drawRoundedRect(diffuse_rect, 2.5, 2.5)
-
-            # Pass 2: High-Luminance Core
-            led_rect = QRectF(cx - (self.track_width / 2.0), cap_y, self.track_width, led_height)
+            accent_base = QColor(Theme.ACCENT_AMBER if self.is_master else Theme.TEXT_MUTED)
+            if not self.is_master:
+                accent_base.setAlpha(170)
+            painter.setPen(Qt.NoPen)
             painter.setBrush(QBrush(accent_base))
-            painter.drawRoundedRect(led_rect, 1.5, 1.5)
+            painter.drawRect(QRectF(cx - 1, cap_y, 2, led_height))
 
         # 6. Tactile Ribbed Fader Cap
         cap_left = cx - self.cap_width / 2.0
         cap_top = cap_y - self.cap_height / 2.0
         cap_rect = QRectF(cap_left, cap_top, self.cap_width, self.cap_height)
 
-        # Gradient body
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor(0, 0, 0, 90))
+        painter.drawRoundedRect(cap_rect.adjusted(-1.5, 2.0, 1.5, 2.5), 5, 5)
+
         grad = QLinearGradient(cap_left, cap_top, cap_left, cap_top + self.cap_height)
         grad.setColorAt(0.0, QColor(Theme.FADER_CAP_TOP))
-        grad.setColorAt(0.5, QColor(Theme.SURFACE_CAP))
+        grad.setColorAt(0.45, QColor(Theme.SURFACE_CAP))
         grad.setColorAt(1.0, QColor(Theme.FADER_CAP_BOT))
 
         painter.setBrush(QBrush(grad))
         painter.setPen(QPen(QColor(Theme.BORDER_STRONG), 1))
-        painter.drawRoundedRect(cap_rect, 3, 3)
+        painter.drawRoundedRect(cap_rect, 4, 4)
 
-        # Embossed Dual-Line Ridges (raised tactile physical grip texture)
-        for offset_y in [-5, -2, 2, 5]:
-            # Highlight upper ridge
+        # Full-width grip ribs, each groove one highlight over one shadow.
+        rib_inset = 3.0
+        rib_y = cap_top + 6.0
+        rib_bottom = cap_top + self.cap_height - 6.0
+        while rib_y <= rib_bottom:
             painter.setPen(QPen(QColor(Theme.FADER_RIB_HIGHLIGHT), 1))
-            painter.drawLine(QPointF(cap_left + 3, cap_y + offset_y - 0.5), QPointF(cap_left + 8, cap_y + offset_y - 0.5))
-            painter.drawLine(QPointF(cap_left + self.cap_width - 8, cap_y + offset_y - 0.5), QPointF(cap_left + self.cap_width - 3, cap_y + offset_y - 0.5))
-            # Shadow lower ridge
+            painter.drawLine(
+                QPointF(cap_left + rib_inset, rib_y - 0.5),
+                QPointF(cap_left + self.cap_width - rib_inset, rib_y - 0.5),
+            )
             painter.setPen(QPen(QColor(Theme.FADER_RIB_SHADOW), 1))
-            painter.drawLine(QPointF(cap_left + 3, cap_y + offset_y + 0.5), QPointF(cap_left + 8, cap_y + offset_y + 0.5))
-            painter.drawLine(QPointF(cap_left + self.cap_width - 8, cap_y + offset_y + 0.5), QPointF(cap_left + self.cap_width - 3, cap_y + offset_y + 0.5))
+            painter.drawLine(
+                QPointF(cap_left + rib_inset, rib_y + 0.5),
+                QPointF(cap_left + self.cap_width - rib_inset, rib_y + 0.5),
+            )
+            rib_y += 3.0
 
-        # Center White Indicator Notch Line
+        # Painted index line marks the exact level.
         painter.setPen(QPen(QColor(Theme.TEXT_PRIMARY), 2))
         painter.drawLine(
-            QPointF(cap_left + 7, cap_y),
-            QPointF(cap_left + self.cap_width - 7, cap_y),
+            QPointF(cap_left + 4, cap_y),
+            QPointF(cap_left + self.cap_width - 4, cap_y),
         )
 
         # 7. Bottom Value Box (0-255 Readout)

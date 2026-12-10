@@ -63,7 +63,7 @@
   * 20 kolom horizontal per baris.
   * Ukuran sel: 46×46px elastis mengikuti lebar jendela (total lebar 1056px, muat lega di layar 1366px).
 - **Logika State Per Sel Kotak:**
-  * *Unpatched:* Latar belakang `#282c34`, border 1px `#383e4c`, nomor DMX di sudut kanan atas (`#94a3b8`).
+  * *Unpatched:* Latar belakang `#2c2c2c`, border 1px `#3c3c3c`, nomor DMX di sudut kanan atas (`#a3a3a3`).
   * *Patched:* Latar belakang solid sesuai jenis kanal:
     - Dimmer -> Amber `#d97706` [`DIM`]
     - Red -> Merah `#dc2626` [`RED`]

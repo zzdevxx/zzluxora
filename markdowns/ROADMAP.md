@@ -18,7 +18,7 @@
 │  FASE 5: Pengujian Software-in-the-Loop (SITL QLC+)        [TERUJI]   │
 │  FASE 6: Pengujian Lapangan (ESP32 + PAR LED) & Packaging  [SIAP]     │
 │  FASE 7: Impeccable Design System & FOH Elevation          [SELESAI]  │
-│  FASE 8: Audit Defect Menyeluruh (18 defect; kini 206 test)[SELESAI]  │
+│  FASE 8: Audit Defect Menyeluruh (18 defect; kini 220 test)[SELESAI]  │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 

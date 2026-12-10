@@ -101,14 +101,14 @@ class MixerTab(QWidget if HAS_QT else object):
         self.bank_buttons: list[tuple[QPushButton, int, int]] = []
         self.active_bank_index = 0
         banks = [
-            ("BANK 1 (1-64)", 1, 64),
-            ("BANK 2 (65-128)", 65, 128),
-            ("BANK 3 (129-192)", 129, 192),
-            ("BANK 4 (193-256)", 193, 256),
-            ("BANK 5 (257-320)", 257, 320),
-            ("BANK 6 (321-384)", 321, 384),
-            ("BANK 7 (385-448)", 385, 448),
-            ("BANK 8 (449-512)", 449, 512),
+            ("1-64", 1, 64),
+            ("65-128", 65, 128),
+            ("129-192", 129, 192),
+            ("193-256", 193, 256),
+            ("257-320", 257, 320),
+            ("321-384", 321, 384),
+            ("385-448", 385, 448),
+            ("449-512", 449, 512),
         ]
         for b_name, start_ch, end_ch in banks:
             btn_b = QPushButton(b_name)
@@ -122,7 +122,7 @@ class MixerTab(QWidget if HAS_QT else object):
                     color: {Theme.TEXT_SECONDARY};
                     font-size: 10px;
                     font-weight: 700;
-                    padding: 4px 8px;
+                    padding: 2px 6px;
                 }}
                 QPushButton:hover {{
                     border-color: {Theme.ACCENT_CYAN};

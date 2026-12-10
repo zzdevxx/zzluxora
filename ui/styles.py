@@ -7,16 +7,16 @@ from __future__ import annotations
 
 
 class Theme:
-    # 1. Surface & Chassis Ramp (Matte Obsidian Metal)
-    BG_ROOT = "#1e2024"                 # Root window background (Deep Charcoal Grey)
-    BG_SURFACE = "#242830"              # Panels, cards, and tab containers
-    BG_ELEVATED = "#2d323c"             # Headers, dialogs, floating windows
-    SURFACE_VOID = "#07080a"            # Deepest stage visualizer viewport canvas
-    SURFACE_OBSIDIAN = "#101319"        # Stage floor platform
-    SURFACE_TROUGH = "#14161a"          # Recessed fader groove rail and cable paths
-    SURFACE_INPUT = "#181a1f"           # Inputs, table bases, list widgets
-    SURFACE_HOVER = "#383f4d"           # Button hover state
-    SURFACE_CAP = "#353b47"             # Tactile fader cap body
+    # 1. Surface & Chassis Ramp (Matte Obsidian Metal, neutral grey: R=G=B)
+    BG_ROOT = "#1e1e1e"                 # Root window background (deep neutral charcoal)
+    BG_SURFACE = "#262626"              # Panels, cards, and tab containers
+    BG_ELEVATED = "#2f2f2f"             # Headers, dialogs, floating windows
+    SURFACE_VOID = "#080808"            # Deepest stage visualizer viewport canvas
+    SURFACE_OBSIDIAN = "#111111"        # Stage floor platform
+    SURFACE_TROUGH = "#151515"          # Recessed fader groove rail and cable paths
+    SURFACE_INPUT = "#191919"           # Inputs, table bases, list widgets
+    SURFACE_HOVER = "#3a3a3a"           # Button hover state
+    SURFACE_CAP = "#383838"             # Tactile fader cap body
 
     # Aliases for existing backward compatibility
     BG_FADER_GROOVE = SURFACE_TROUGH
@@ -24,11 +24,12 @@ class Theme:
     BG_INPUT = SURFACE_INPUT
 
     # 2. Borders & Dividers
-    BORDER_SUBTLE = "#333844"           # Subtle divider lines & container outlines
-    BORDER_STRONG = "#4a5264"           # Active / focused borders
+    BORDER_SUBTLE = "#383838"           # Subtle divider lines & container outlines
+    BORDER_STRONG = "#4f4f4f"           # Active / focused borders
     BORDER_HIGHLIGHT = "#06b6d4"        # Focus neon cyan outline
     BLACKOUT_SURFACE = "#000000"        # Blackout control surface, true zero-output state
-    CONTROL_DISABLED_BG = "#1a1c22"     # Disabled Qt control surface
+    CONTROL_DISABLED_BG = "#1c1c1c"     # Disabled Qt control surface
+
 
     # 3. Accents & Functional Colors (The 10% Accent Rule)
     ACCENT_AMBER = "#f59e0b"            # grandMA Amber Gold (Master Dimmer & active tab indicator)
@@ -50,34 +51,34 @@ class Theme:
     BUTTON_REFRESH_BLUE = "#2563eb"     # Blue action fill (owner-directed Refresh button)
     BUTTON_PLAY_FILL = "#166534"        # Play button body fill (deep emerald)
     BUTTON_STOP_FILL = "#991b1b"        # Stop button body fill (deep crimson)
-    BUTTON_NEUTRAL_BG = "#333844"       # Neutral drawer/camera button body fill
+    BUTTON_NEUTRAL_BG = "#383838"       # Neutral drawer/camera button body fill
     STATUS_ACTIVE_CUE_BG = "#243322"    # Table active cue row background
-    STATUS_EXECUTOR_ACTIVE = "#1f2937"  # Active executor button background
+    STATUS_EXECUTOR_ACTIVE = "#262626"  # Active executor button background
 
     # 4. Typography (High Contrast Glanceability for FOH)
     TEXT_PRIMARY = "#ffffff"            # Pure Crisp White for maximum stage readability
-    TEXT_SECONDARY = "#cbd5e1"          # Light grey for labels, subheadings, file paths
-    TEXT_MUTED = "#94a3b8"              # Dim grey for placeholders & secondary indicators
-    TEXT_CONTRAST_UNPATCHED = "#cbd5e1" # High-contrast unpatched channel numbers (glanceable at 90cm)
+    TEXT_SECONDARY = "#d4d4d4"          # Light neutral grey for labels, subheadings, file paths
+    TEXT_MUTED = "#a3a3a3"              # Dim neutral grey for placeholders & secondary indicators
+    TEXT_CONTRAST_UNPATCHED = "#d4d4d4" # High-contrast unpatched channel numbers (glanceable at 90cm)
 
     # 5. Hardware Drawing Tokens (Tactile Fader & Visualizer QPainter)
-    FADER_CAP_TOP = "#434a58"           # Cap top gradient highlight
-    FADER_CAP_MID = "#353b47"           # Cap center body
-    FADER_CAP_BOT = "#22262e"           # Cap bottom shadow
-    FADER_RIB_HIGHLIGHT = "#4a5264"     # 3D extruded rib upper highlight
-    FADER_RIB_SHADOW = "#14161a"        # 3D extruded rib lower shadow
+    FADER_CAP_TOP = "#474747"           # Cap top gradient highlight
+    FADER_CAP_MID = "#383838"           # Cap center body
+    FADER_CAP_BOT = "#242424"           # Cap bottom shadow
+    FADER_RIB_HIGHLIGHT = "#4f4f4f"     # 3D extruded rib upper highlight
+    FADER_RIB_SHADOW = "#151515"        # 3D extruded rib lower shadow
     FADER_CLEAR_BG = "#2d1414"          # Fader [X] clear button active background
-    TICK_MAJOR = "#64748b"              # Major scale tick marks (FL, 50, 0)
-    TICK_MINOR = "#383e4c"              # Minor scale tick marks
-    RIGGING_TRUSS_MAIN = "#2d3340"      # Overhead stage truss primary chord
-    RIGGING_PIPE = "#5a6275"            # Main truss pipe chord (stage structure)
-    SCENE_FLOOR_NEAR = "#12151d"        # 3D stage floor near-edge gradient stop
-    RIGGING_TRUSS_SUB = "#1e222a"       # Overhead stage truss internal lacing
-    RIGGING_CLAMP = "#717b8f"           # Suspension coupler clamp
-    RIGGING_KNOB = "#808a9d"            # Knurled yoke adjustment knobs
-    RIGGING_COOLING_FINS = "#242a38"    # Fixture rear heat sink lines
-    FIXTURE_BODY = "#14171f"            # Cylindrical fixture chassis
-    YOKE_IDLE = "#404654"               # Unselected yoke bracket
+    TICK_MAJOR = "#6b6b6b"              # Major scale tick marks (FL, 50, 0)
+    TICK_MINOR = "#3c3c3c"              # Minor scale tick marks
+    RIGGING_TRUSS_MAIN = "#343434"      # Overhead stage truss primary chord
+    RIGGING_PIPE = "#5f5f5f"            # Main truss pipe chord (stage structure)
+    SCENE_FLOOR_NEAR = "#131313"        # 3D stage floor near-edge gradient stop
+    RIGGING_TRUSS_SUB = "#232323"       # Overhead stage truss internal lacing
+    RIGGING_CLAMP = "#797979"           # Suspension coupler clamp
+    RIGGING_KNOB = "#8a8a8a"            # Knurled yoke adjustment knobs
+    RIGGING_COOLING_FINS = "#2a2a2a"    # Fixture rear heat sink lines
+    FIXTURE_BODY = "#161616"            # Cylindrical fixture chassis
+    YOKE_IDLE = "#444444"               # Unselected yoke bracket
 
     # 6. DMX Channel Semantic Colors (Grid & Mixer Sync)
     CH_DIMMER = "#d97706"               # Amber Gold
@@ -97,10 +98,10 @@ class Theme:
     CH_GOBO = "#0284c7"                 # Deep Sky Blue Gobo
     CH_PRISM = "#6366f1"                # Indigo Prism
     CH_PROGRAM = "#9333ea"              # Purple Program
-    CH_SPEED = "#475569"                # Slate Grey Speed
+    CH_SPEED = "#525252"                # Neutral Grey Speed
     CH_EFFECT = "#ec4899"               # Hot Pink FX
-    CH_MAINTENANCE = "#4a5264"          # Dark Slate Maint
-    CH_EMPTY = "#282c34"                # Dark Grey Unpatched Cell
+    CH_MAINTENANCE = "#4f4f4f"          # Neutral Grey Maint
+    CH_EMPTY = "#2c2c2c"                # Neutral Grey Unpatched Cell
 
 
 CONSOLE_QSS = f"""
@@ -171,8 +172,8 @@ QMenu::item {{
 }}
 
 QMenu::item:selected {{
-    background-color: {Theme.ACCENT_CYAN};
-    color: {Theme.BG_ROOT};
+    background-color: {Theme.SURFACE_HOVER};
+    color: {Theme.TEXT_PRIMARY};
     font-weight: bold;
 }}
 
@@ -285,14 +286,20 @@ QPushButton {{
     font-weight: 600;
 }}
 
+QPushButton[compact="true"] {{
+    padding: 0px;
+    border-radius: 3px;
+    font-weight: 800;
+}}
+
 QPushButton:hover {{
     background-color: {Theme.SURFACE_HOVER};
-    border-color: {Theme.ACCENT_CYAN};
+    border-color: {Theme.TEXT_MUTED};
 }}
 
 QPushButton:pressed {{
-    background-color: {Theme.ACCENT_CYAN};
-    color: {Theme.COLOR_BLACK};
+    background-color: {Theme.BORDER_STRONG};
+    color: {Theme.TEXT_PRIMARY};
 }}
 
 QPushButton:disabled {{
@@ -374,7 +381,7 @@ QScrollBar::handle:horizontal {{
 }}
 
 QScrollBar::handle:horizontal:hover {{
-    background: {Theme.ACCENT_CYAN};
+    background: {Theme.TEXT_MUTED};
 }}
 
 QScrollBar:vertical {{
@@ -390,7 +397,7 @@ QScrollBar::handle:vertical {{
 }}
 
 QScrollBar::handle:vertical:hover {{
-    background: {Theme.ACCENT_CYAN};
+    background: {Theme.TEXT_MUTED};
 }}
 
 /* Input controls */
@@ -427,7 +434,7 @@ QHeaderView::section {{
 QToolTip {{
     background-color: {Theme.BG_ELEVATED};
     color: {Theme.TEXT_PRIMARY};
-    border: 1px solid {Theme.ACCENT_CYAN};
+    border: 1px solid {Theme.BORDER_STRONG};
     border-radius: 4px;
     padding: 4px 8px;
     font-size: 11px;

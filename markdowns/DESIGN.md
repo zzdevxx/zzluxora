@@ -10,7 +10,7 @@ framework: "PySide6 / PyQt6 (Qt6 QSS & QPainter)"
 
 ## 1. Overview & Creative North Star: "The Obsidian Control Deck"
 ZZLUXORA v10 adopts the physical presence of professional touring consoles (**grandMA3 onPC**, **Avolites Titan**, **ChamSys MagicQ**) and precision aerospace instrumentation:
-- **The 10% Accent Rule**: Exactly 90% matte obsidian metal (`#1e2024` to `#242830`) and dark trough framing (`#14161a`). Exactly 10% purposeful luminescent accents (`#f59e0b` amber, `#06b6d4` cyan, `#22c55e` emerald, `#ef4444` crimson).
+- **The 10% Accent Rule**: Exactly 90% matte obsidian metal (`#1e1e1e` to `#262626`) and dark trough framing (`#151515`). Exactly 10% purposeful luminescent accents (`#f59e0b` amber, `#06b6d4` cyan, `#22c55e` emerald, `#ef4444` crimson). Every neutral is a pure grey (`R = G = B`), no slate or blue cast.
 - **Fixed 4-Tier Typography Scale**: High-contrast, tabular numerals (`tabular-nums`) across all metrics, eliminating character jitter during 43.07 FPS streaming.
 - **7-State Completeness**: Every control defines Idle, Hover, Pressed, Focused, Checked/Latched, Disabled, and Live Streaming.
 - **Anti-Slop Industrial Rules**: Zero emojis, zero fake cyberpunk glows, and clean technical separators (`|`, `:`).
@@ -19,30 +19,31 @@ ZZLUXORA v10 adopts the physical presence of professional touring consoles (**gr
 
 ## 2. Color Palette & Semantic Tokens
 - **Chassis Surfaces**:
-  - `Theme.BG_ROOT`: `#1e2024` (Deep Charcoal Grey)
-  - `Theme.BG_SURFACE`: `#242830` (Panels, cards, tab containers)
-  - `Theme.BG_ELEVATED`: `#2d323c` (Headers, dialogs, floating windows)
-  - `Theme.SURFACE_VOID`: `#07080a` (Deep stage visualizer canvas)
-  - `Theme.SURFACE_OBSIDIAN`: `#101319` (Stage floor platform)
-  - `Theme.SURFACE_TROUGH`: `#14161a` (Recessed fader grooves & cable runs)
-  - `Theme.SURFACE_INPUT`: `#181a1f` (Input fields & table bases)
+  - `Theme.BG_ROOT`: `#1e1e1e` (Deep neutral charcoal)
+  - `Theme.BG_SURFACE`: `#262626` (Panels, cards, tab containers)
+  - `Theme.BG_ELEVATED`: `#2f2f2f` (Headers, dialogs, floating windows)
+  - `Theme.SURFACE_VOID`: `#080808` (Deep stage visualizer canvas)
+  - `Theme.SURFACE_OBSIDIAN`: `#111111` (Stage floor platform)
+  - `Theme.SURFACE_TROUGH`: `#151515` (Recessed fader grooves & cable runs)
+  - `Theme.SURFACE_INPUT`: `#191919` (Input fields & table bases)
 - **Accents & Operational States**:
   - `Theme.ACCENT_AMBER`: `#f59e0b` (Grand Master authority & active tab highlight)
   - `Theme.ACCENT_CYAN`: `#06b6d4` (DMX channel fader rails & telemetry outlines)
   - `Theme.COLOR_SUCCESS`: `#22c55e` (Art-Net active streaming)
   - `Theme.COLOR_DANGER`: `#ef4444` (Blackout & emergency triggers)
 - **Borders & Dividers**:
-  - `Theme.BORDER_SUBTLE`: `#333844`
-  - `Theme.BORDER_STRONG`: `#4a5264`
+  - `Theme.BORDER_SUBTLE`: `#383838`
+  - `Theme.BORDER_STRONG`: `#4f4f4f`
   - `Theme.BORDER_HIGHLIGHT`: `#06b6d4`
 
 ---
 
 ## 3. Hardware Tactility & Signature Widgets
 1. **Tactile Fader (`TactileFader`)**:
-   - Backlit LED groove with dual-pass light-pipe diffusion.
-   - 3D embossed dual-line ribbed cap (`#4a5264` highlight, `#14161a` shadow).
-   - Engraved analog scale markings (`FL`, `50`, `0`).
+   - Long thin recessed rail with cut inner shadow, matching the physical MA strip.
+   - Tall full-width ribbed cap (`#4f4f4f` highlight, `#151515` shadow) with painted white index line.
+   - Dense analog scale on both sides (`FL`, `50`, `0`) and a diamond centre detent.
+   - Restrained level indicator: neutral grey on channels, amber on the Grand Master.
    - Touch-safe quick-zero action button.
 2. **Master Playback Transport (`[GO+]`)**:
    - Commanding 48px height, 2px green glowing border, live countdown progress bar for active crossfades.
@@ -57,4 +58,4 @@ ZZLUXORA v10 adopts the physical presence of professional touring consoles (**gr
 - Replace transport symbol glyphs (`<<`, `|>`, `[]`) with technical console markers (`[PREV]`, `[GO+]`, `[FADE BLACK]`).
 - Replace raw unicode hamburger glyph with vector SVG icons (`ui/icons.py`).
 - Replace decorative em-dashes (U+2014) with technical pipes (`|`).
-- High-contrast unpatched channel numbers (`#cbd5e1`).
+- High-contrast unpatched channel numbers (`#d4d4d4`).

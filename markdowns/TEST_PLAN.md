@@ -18,15 +18,15 @@ Sesuai dengan pedoman **Test-Driven Development (TDD)** dan skill **Verification
 
 ---
 
-## 2. Matriks Pengujian Unit (206 Collected Tests: 205 Passed, 1 Windows Skip)
+## 2. Matriks Pengujian Unit (220 Collected Tests: 219 Passed, 1 Windows Skip)
 
-Per 26 November 2026 di Windows 11 (Acer Swift 3, `.venv` Python 3.15.2), suite mengumpulkan **206 kasus uji unik** (**205 lulus, 1 dilewati**, exit 0) melalui
+Per 10 Desember 2026 di Windows 11 (Acer Swift 3, `.venv` Python 3.15.2), suite mengumpulkan **220 kasus uji unik** (**219 lulus, 1 dilewati**, exit 0) melalui
 `$env:PYTHONPATH="$PWD\tools"; .\.venv\Scripts\python.exe tools\run_tests_guarded.py`. Wrapper ini menetralkan
 `QMessageBox`, `QFileDialog`, dan `QInputDialog` lebih dulu sehingga pengujian tidak
 pernah memunculkan dialog di layar operator; sejumlah jalur yang diuji memang berakhir
 dengan dialog (mis. penyimpanan berkas).
 
-Suite terdiri dari dua gaya penulisan: **175 test** berbasis `unittest` (174 lulus, 1 dilewati di Windows pada `test_permission_error_is_not_swallowed` karena Windows tidak mendukung pencabutan izin POSIX lewat `chmod`) dan **31 test**
+Suite terdiri dari dua gaya penulisan: **189 test** berbasis `unittest` (188 lulus, 1 dilewati di Windows pada `test_permission_error_is_not_swallowed` karena Windows tidak mendukung pencabutan izin POSIX lewat `chmod`) dan **31 test**
 berbasis `pytest`. Perintah lama
 `python -m unittest discover -s tests -p "test_*.py"` tidak direkomendasikan karena **dapat
 memunculkan popup** dan tidak menjalankan modul bergaya pytest.
@@ -40,17 +40,18 @@ memunculkan popup** dan tidak menjalankan modul bergaya pytest.
 | **UT-05** | `test_color_engine.py` | Polar atan2 HSV, lantai saturasi $S \ge 0.2$, dekomposisi 4-Kanal Physical RGBW | 2 tests | $W = \min(R,G,B)$ anti-washout, $R',G',B',W \in [0, 255]$ |
 | **UT-06** | `test_artnet_sender.py` | Konstruksi Paket ArtDmx 530 Byte (Universe 0, OpCode `0x5000`) | 2 tests | Header 18B tepat little-endian, payload 512B terisi |
 | **UT-07** | `test_project_io.py` | Serialisasi `.zlx` simetris (`patches`, `faders`, `cues`, `port`, universe 0, master 255), validasi skema, write atomik | 16 tests | Simpan & muat berkas `.zlx` identik 100%, berkas cacat ditolak |
-| **UT-08** | `test_ui_components.py` | Universal Qt6 headless, Impeccable Theme tokens, Mixer 513 fader, Perform, Page, Preview 2D/3D | 84 tests | Semua modul antarmuka FOH teruji headless tanpa Qt crash |
+| **UT-08** | `test_ui_components.py` | Universal Qt6 headless, Impeccable Theme tokens (pure neutral grey), Mixer 513 fader, Perform, Page, Preview 2D/3D | 85 tests | Semua modul antarmuka FOH teruji headless tanpa Qt crash |
 | **UT-09** | `test_audit_regressions.py` | Regresi audit: anotasi model, konsistensi universe, PCM 24-bit, atomisitas paket Art-Net, skema `.zlx`, white folding | 19 tests | Defect yang ditemukan audit tidak dapat kembali |
 | **UT-10** | `test_fixture_editor.py` | Fixture Editor (pytest): label bertahan saat jumlah kanal berubah, save tidak merusak, widget tidak bocor, berkas rusak ditolak, write atomik | 7 tests | Round-trip profil `.zfx` setia dan berkas rusak tidak pernah dimuat |
 | **UT-11** | `test_analyze_result.py` | Alur analisis (pytest): input diam tidak mengklaim nada, metrik dibersihkan setelah gagal, field kosong tidak diisi angka karangan, metrik ternormalisasi 0-1 | 9 tests | Hasil analisis tidak pernah menyajikan bukti yang tidak terukur |
 | **UT-12** | `test_preview_lifecycle.py` | Visualizer (pytest): timer haze berhenti saat ditutup, proyeksi lantai tidak degenerat, seleksi 2D/3D bersama, geser grup menjaga jarak, pivot panggung kosong | 11 tests | Visualizer tidak menyesatkan operator maupun membocorkan sumber daya |
 | **UT-13** | `test_youtube_importer.py` | Impor YouTube: validasi URL, worker QThread non-blocking, lifecycle dialog `YouTubeDialog` | 13 tests | Unduhan audio terisolasi aman tanpa membekukan GUI |
-| **UT-14** | `test_paths_and_version.py` | Resolusi path portabel, konsistensi `APP_VERSION` (`10.1.0`), standar nama fixture resmi | 7 tests | Path proyek portabel lintas mesin dan versi paket konsisten |
+| **UT-14** | `test_paths_and_version.py` | Resolusi path portabel, konsistensi `APP_VERSION` (`10.1.0`), standar nama fixture resmi | 14 tests | Path proyek portabel lintas mesin dan versi paket konsisten |
 | **UT-15** | `test_section15_consolidation.py` | Konsolidasi SongLibrary bersama, sinkronisasi seleksi antar-tab, reset & blackout menyeluruh | 8 tests | State antar-tab tetap sinkron pada mutasi berantai |
 | **UT-16** | `test_suite_hygiene.py` | Penjaga kebersihan suite (pytest): menolak test pasca-main, menolak fungsi tingkat modul non-pytest, menjaga jumlah test minimum | 4 tests | Seluruh test benar-benar terkumpul oleh runner |
+| **UT-17** | `test_platform_gate.py` | Gerbang Windows 10/11: aturan versi kernel, pesan penolakan, jalur keluar `main.py` | 6 tests | Host non-Windows dan Windows lama ditolak dengan pesan jelas |
 
-Total pada tabel di atas adalah **206 kasus uji unik** (**175 unittest + 31 pytest**), cocok dengan `pytest tests/ --collect-only -q`.
+Total pada tabel di atas adalah **220 kasus uji unik** (**189 unittest + 31 pytest**), cocok dengan `pytest tests/ --collect-only -q`.
 
 ---
 

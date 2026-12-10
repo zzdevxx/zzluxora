@@ -186,12 +186,14 @@ class PerformTab(QWidget if HAS_QT else object):
 
         self.btn_cue_add = QPushButton("+")
         self.btn_cue_add.setFixedSize(24, 22)
+        self.btn_cue_add.setProperty("compact", True)
         self.btn_cue_add.setToolTip("Add custom cue / section")
         self.btn_cue_add.clicked.connect(self._on_add_cue_clicked)
         cue_bar.addWidget(self.btn_cue_add)
 
         self.btn_cue_edit = QPushButton("✎")
         self.btn_cue_edit.setFixedSize(24, 22)
+        self.btn_cue_edit.setProperty("compact", True)
         self.btn_cue_edit.setToolTip("Edit selected cue parameters")
         self.btn_cue_edit.setEnabled(False)
         self.btn_cue_edit.clicked.connect(self._on_edit_cue_clicked)
@@ -199,6 +201,7 @@ class PerformTab(QWidget if HAS_QT else object):
 
         self.btn_cue_remove = QPushButton("-")
         self.btn_cue_remove.setFixedSize(24, 22)
+        self.btn_cue_remove.setProperty("compact", True)
         self.btn_cue_remove.setToolTip("Remove selected cue")
         self.btn_cue_remove.setEnabled(False)
         self.btn_cue_remove.clicked.connect(self._on_remove_cue_clicked)
@@ -206,6 +209,7 @@ class PerformTab(QWidget if HAS_QT else object):
 
         self.btn_cue_up = QPushButton("▲")
         self.btn_cue_up.setFixedSize(24, 22)
+        self.btn_cue_up.setProperty("compact", True)
         self.btn_cue_up.setToolTip("Move selected cue up")
         self.btn_cue_up.setEnabled(False)
         self.btn_cue_up.clicked.connect(lambda: self._on_move_cue_clicked(-1))
@@ -213,6 +217,7 @@ class PerformTab(QWidget if HAS_QT else object):
 
         self.btn_cue_down = QPushButton("▼")
         self.btn_cue_down.setFixedSize(24, 22)
+        self.btn_cue_down.setProperty("compact", True)
         self.btn_cue_down.setToolTip("Move selected cue down")
         self.btn_cue_down.setEnabled(False)
         self.btn_cue_down.clicked.connect(lambda: self._on_move_cue_clicked(1))
@@ -241,14 +246,17 @@ class PerformTab(QWidget if HAS_QT else object):
                 padding: 6px;
             }}
         """)
-        playback_layout = QHBoxLayout(playback_box)
+        playback_layout = QVBoxLayout(playback_box)
         playback_layout.setContentsMargins(10, 8, 10, 8)
-        playback_layout.setSpacing(10)
+        playback_layout.setSpacing(6)
+
+        transport_row = QHBoxLayout()
+        transport_row.setSpacing(10)
 
         self.btn_prev_cue = QPushButton("[PREV]")
         self.btn_prev_cue.setStyleSheet(f"font-weight: 700; color: {Theme.TEXT_PRIMARY}; min-height: 38px; padding: 6px 14px;")
         self.btn_prev_cue.clicked.connect(self._on_prev_clicked)
-        playback_layout.addWidget(self.btn_prev_cue)
+        transport_row.addWidget(self.btn_prev_cue)
 
         self.btn_go_cue = QPushButton("[GO+]")
         self.btn_go_cue.setStyleSheet(f"""
@@ -274,7 +282,7 @@ class PerformTab(QWidget if HAS_QT else object):
         """)
         self.btn_go_cue.setMinimumHeight(48)
         self.btn_go_cue.clicked.connect(self._on_go_clicked)
-        playback_layout.addWidget(self.btn_go_cue)
+        transport_row.addWidget(self.btn_go_cue)
 
         self.btn_fade_black = QPushButton("[FADE BLACK]")
         self.btn_fade_black.setStyleSheet(f"""
@@ -292,7 +300,7 @@ class PerformTab(QWidget if HAS_QT else object):
             }}
         """)
         self.btn_fade_black.clicked.connect(self._on_fade_black_clicked)
-        playback_layout.addWidget(self.btn_fade_black)
+        transport_row.addWidget(self.btn_fade_black)
 
         self.btn_fade_idle = QPushButton("[FADE IDLE]")
         self.btn_fade_idle.setStyleSheet(f"""
@@ -310,7 +318,7 @@ class PerformTab(QWidget if HAS_QT else object):
             }}
         """)
         self.btn_fade_idle.clicked.connect(self._on_fade_idle_clicked)
-        playback_layout.addWidget(self.btn_fade_idle)
+        transport_row.addWidget(self.btn_fade_idle)
 
         # Crossfade Progress Bar & Countdown Telemetry
         telemetry_box = QVBoxLayout()
@@ -335,12 +343,15 @@ class PerformTab(QWidget if HAS_QT else object):
         """)
         telemetry_box.addWidget(self.lbl_fade_countdown)
         telemetry_box.addWidget(self.progress_crossfade)
-        playback_layout.addLayout(telemetry_box)
+        transport_row.addLayout(telemetry_box)
 
-        playback_layout.addStretch()
+        transport_row.addStretch()
+        playback_layout.addLayout(transport_row)
 
         self.lbl_cue_status = QLabel("STATUS: STANDBY | SELECT CUE OR PRESS [GO+]")
         self.lbl_cue_status.setStyleSheet(f"font-weight: 800; color: {Theme.ACCENT_AMBER}; font-size: 11px;")
+        self.lbl_cue_status.setWordWrap(True)
+        self.lbl_cue_status.setToolTip("Status transport pertunjukan")
         playback_layout.addWidget(self.lbl_cue_status)
 
         right_layout.addWidget(playback_box)

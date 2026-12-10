@@ -113,7 +113,7 @@ class EmotionModel:
         """
         Evaluates a single temporal frame and returns (Valence, Arousal) coordinates.
         All normalized inputs are expected in range [0.0, 1.0].
-        Tempo BPM typically in range [50.0, 180.0].
+        Tempo BPM input range [50.0, 190.0]; the arousal score window is [50.0, 170.0].
         """
         # 1. Mode polarity in [-1.0, 1.0]
         mode_score = self.compute_mode_ratio(np.array(chroma_12))

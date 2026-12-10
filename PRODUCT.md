@@ -21,7 +21,7 @@ The only stage lighting console engineered specifically for praise & worship dyn
 
 ## Operating Context
 - Physical environment: Low ambient light FOH booths, stage glare, high-pressure live service transitions where mistakes are immediately visible to hundreds of attendees.
-- Technical environment: Linux Mint (ASUS VivoBook X407MA, 1366x768 compact screen) and Windows 11 (Acer Swift 3, 1920x1080 display) operating 100% offline via local Art-Net UDP 6454 (localhost SITL or SoftAP ESP32 transceiver).
+- Technical environment: Windows 10/11 desktop (Acer Swift 3, 1920x1080 display) operating 100% offline via local Art-Net UDP 6454 (localhost SITL or SoftAP ESP32 transceiver). Other operating systems are refused at startup.
 - Rituals: Pre-service fixture patch validation, soundcheck audio analysis, playlist section cue auto-generation, and tactile live master playback execution via `[GO+]`.
 
 ## Capabilities and Constraints

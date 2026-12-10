@@ -53,7 +53,7 @@ class SettingsDialog(QDialog if HAS_QT else object):
         # Preset Row
         row_preset = QHBoxLayout()
         lbl_preset = QLabel("Preset:")
-        lbl_preset.setFixedWidth(80)
+        lbl_preset.setMinimumWidth(80)
         lbl_preset.setStyleSheet(f"color: {Theme.TEXT_SECONDARY}; font-size: 11px;")
         row_preset.addWidget(lbl_preset)
 
@@ -66,7 +66,7 @@ class SettingsDialog(QDialog if HAS_QT else object):
         # IP Address & UDP Port Row
         row_ip = QHBoxLayout()
         lbl_ip = QLabel("IP Address:")
-        lbl_ip.setFixedWidth(80)
+        lbl_ip.setMinimumWidth(80)
         lbl_ip.setStyleSheet(f"color: {Theme.TEXT_SECONDARY}; font-size: 11px;")
         row_ip.addWidget(lbl_ip)
 
@@ -89,7 +89,7 @@ class SettingsDialog(QDialog if HAS_QT else object):
         # DMX Universe (0-3) & FPS Row
         row_uni = QHBoxLayout()
         lbl_uni = QLabel("Universe:")
-        lbl_uni.setFixedWidth(80)
+        lbl_uni.setMinimumWidth(80)
         lbl_uni.setStyleSheet(f"color: {Theme.TEXT_SECONDARY}; font-size: 11px;")
         row_uni.addWidget(lbl_uni)
 
